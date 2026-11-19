@@ -12,7 +12,6 @@
         default = true;
         sync = {
           autoSync = true;
-          username = config.sops.secrets."anki/password";
         };
       };
     };
