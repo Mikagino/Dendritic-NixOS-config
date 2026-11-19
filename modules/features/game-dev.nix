@@ -2,16 +2,32 @@
 	inputs,
 	...
 }: {
-	flake.nixosModules.game-dev = { pkgs, ... }: {
+	flake.nixosModules.game-dev = { pkgs, ... }:
+  # let 
+  #   blenderWaylandPatch = .overrideAttrs (oldAttrs: {
+  #     postInstall = (oldAttrs.postInstall or "") + ''
+  #       wrapProgram $out/bin/blender --set WAYLAND_DISPLAY wayland-1
+  #     '';
+  #   });
+  # in 
+  {
 		environment.systemPackages = with pkgs; [
       unstable.godot-mono
       godotPackages_4_7.godot-mono
       godotPackages_4_6.godot-mono
-			#godot_4_5-mono
-			#(blender.withPackages(ps: [ ps.pyserial ps.fs ]))
-			inputs.blender-cuda.packages."${stdenv.hostPlatform.system}".default
+      
+      # Android development packages
+      unstable.android-studio
+      unstable.android-tools
+      unstable.androidenv.androidPkgs.androidsdk
+      unstable.androidenv.androidPkgs.emulator
+      unstable.androidenv.androidPkgs.ndk-bundle
+      unstable.jdk # Java
+
 			inputs.wwise.packages."${stdenv.hostPlatform.system}".wwise_2026_1_3_9276
 		];
+
+    nixpkgs.config.android_sdk.accept_license = true;
 	};
 
 	# ----- Setup vscode and C# for usage with godot -----
@@ -66,6 +82,14 @@
 
 		home.packages = with pkgs; [
 			dotnetCorePackages.dotnet_9.sdk # For Godot-Mono VSCode-Extension CSharp
+
+			inputs.blender-cuda.packages."${pkgs.stdenv.hostPlatform.system}".default
 		];
+
+    # Godot export template
+    # home.file.".local/share/godot/export_templates/${builtins.replaceStrings [ "-" ] [ "." ] pkgs.unstable.godot-mono_4-export-templates.version}".source = pkgs.unstable.godot-mono_4-export-templates;
+    home.file.".local/share/godot/export_templates".source = "${pkgs.godotPackages_4_7.export-templates-mono-bin}/share/godot/export_templates";
+    # home.file.".local/share/godot/export_templates/4.6.3".source = "${pkgs.godotPackages_4_6.export-templates-mono-bin}/share/godot/export_templates";
+    # home.file.".local/share/godot/export_templates/".source = "${pkgs.godotPackages_4_6.export-templates-mono-bin}/share/godot/export_templates";
 	};
 }

@@ -22,6 +22,7 @@
 		modules = with self.homeModules; [
 			anki
 			audio-editing
+			# blender
 			common
 			draw
 			electronics

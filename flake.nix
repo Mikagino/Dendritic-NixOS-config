@@ -16,7 +16,7 @@
     };
 
     # blender binary, including cuda
-    blender-cuda.url = "github:edolstra/nix-warez?dir=blender";
+    blender-cuda.url = "github:ProodjePindakaas/nix-warez?dir=blender";
 
     # Wwise binary in private repo
     wwise = {
