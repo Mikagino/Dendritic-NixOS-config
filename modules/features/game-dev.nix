@@ -3,13 +3,30 @@
 	...
 }: {
 	flake.nixosModules.game-dev = { pkgs, ... }:
-  # let 
-  #   blenderWaylandPatch = .overrideAttrs (oldAttrs: {
-  #     postInstall = (oldAttrs.postInstall or "") + ''
-  #       wrapProgram $out/bin/blender --set WAYLAND_DISPLAY wayland-1
-  #     '';
-  #   });
-  # in 
+  let
+    androidComposition = pkgs.androidenv.composeAndroidPackages {
+      platformToolsVersion = [
+        "37.0.0"
+      ];
+      buildToolsVersions = [
+        "36.1.0"
+      ];
+      platformVersions = [
+        "36"
+      ];
+      cmakeVersions = [
+        "3.10.2"
+      ];
+      includeNDK = true;
+      ndkVersion = "28.1.13356709";
+      systemImageTypes = [ "google_apis_playstore" ];
+      abiVersions = [
+        #"armeabi-v7a"
+        "arm64-v8a"
+      ];
+      includeExtras = [ "extras;google;auto" ];
+    };
+  in
   {
 		environment.systemPackages = with pkgs; [
       unstable.godot-mono
@@ -19,15 +36,18 @@
       # Android development packages
       unstable.android-studio
       unstable.android-tools
-      unstable.androidenv.androidPkgs.androidsdk
-      unstable.androidenv.androidPkgs.emulator
-      unstable.androidenv.androidPkgs.ndk-bundle
+      #unstable.androidenv.androidPkgs.androidsdk
+      #unstable.androidenv.androidPkgs.emulator
+      #unstable.androidenv.androidPkgs.ndk-bundle
       unstable.jdk # Java
+      androidComposition.androidsdk
 
 			inputs.wwise.packages."${stdenv.hostPlatform.system}".wwise_2026_1_3_9276
 		];
 
     nixpkgs.config.android_sdk.accept_license = true;
+
+    networking.firewall.allowedUDPPorts = [ 7100 7000 7001 7002 ];
 	};
 
 	# ----- Setup vscode and C# for usage with godot -----
@@ -82,7 +102,7 @@
 
 		home.packages = with pkgs; [
 			dotnetCorePackages.dotnet_9.sdk # For Godot-Mono VSCode-Extension CSharp
-
+      scons
 			inputs.blender-cuda.packages."${pkgs.stdenv.hostPlatform.system}".default
 		];
 
