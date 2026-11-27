@@ -23,6 +23,7 @@
       mika
       nix-config
       nvidia
+      printing
       python
       shell-aliases
       sops
@@ -80,6 +81,11 @@
       device = "/dev/disk/by-uuid/F77E-6B32";
       fsType = "vfat";
       options = [ "fmask=0077" "dmask=0077" ];
+    };
+
+    fileSystems."M2-btrfs" = {
+      device = "/dev/disk/by-uuid/425abde1-51d6-471b-9b9e-5797780c0153";
+      fsType = "btrfs";
     };
 
     # ----- Swap (optional) -----

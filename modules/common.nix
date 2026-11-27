@@ -6,8 +6,6 @@
     boot.loader.systemd-boot.enable = true;
     boot.loader.efi.canTouchEfiVariables = true;
 
-    services.printing.enable = true;
-
     programs.firefox.enable = true;
     programs.bash.enable = true;
 
