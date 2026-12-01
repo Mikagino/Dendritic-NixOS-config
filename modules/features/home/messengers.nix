@@ -7,7 +7,7 @@
 			whatsapp-electron
 			thunderbird
 			#discord
-			vesktop # alternative discord
+			unstable.vesktop # alternative discord
       telegram-desktop
 			zoom-us
 		];
