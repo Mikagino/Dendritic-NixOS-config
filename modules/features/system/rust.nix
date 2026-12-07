@@ -1,23 +1,9 @@
-# Source: https://wiki.nixos.org/wiki/Rust
+# Not working: https://wiki.nixos.org/wiki/Rust
+# Current alternative using an overlay: https://github.com/oxalica/rust-overlay
 {
 	...
 }: {
 	flake.nixosModules.rust = { pkgs, ... }:
-    pkgs.callPackage ({
-      mkShell,
-      cargo,
-      rustc,
-      rustPlatform,
-      pkg-config,
-    }:
-    mkShell {
-      strictDeps = true;
-      nativeBuildInputs = [
-        cargo
-        rustc
-        rustPlatform.bindgenHook
-        pkg-config
-      ];
-    }
-  ) { };
+    nixpkgs.overlays = [ rust-overlay.overlays.default ];
+    environment.systemPackages = [ pkgs.rust-bin.stable.latest.default ];
 }
