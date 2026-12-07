@@ -3,7 +3,10 @@
 {
 	...
 }: {
-	flake.nixosModules.rust = { pkgs, ... }:
-    nixpkgs.overlays = [ rust-overlay.overlays.default ];
-    environment.systemPackages = [ pkgs.rust-bin.stable.latest.default ];
+	flake.nixosModules.rust = { pkgs, ... }: {
+    environment.systemPackages = with pkgs; [
+      rustc
+      cargo
+    ];
+  };
 }
