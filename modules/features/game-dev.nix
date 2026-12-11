@@ -1,4 +1,5 @@
 {
+  self,
 	inputs,
 	...
 }: {
@@ -28,7 +29,7 @@
     };
   in
   {
-		environment.systemPackages = with pkgs; [
+		environment.systemPackages = (with pkgs; [
       unstable.godot-mono
       godotPackages_4_7.godot-mono
       godotPackages_4_6.godot-mono
@@ -43,7 +44,12 @@
       androidComposition.androidsdk
 
 			inputs.wwise.packages."${stdenv.hostPlatform.system}".wwise_2026_1_3_9276
-		];
+		]) ++ (with self.packages.${pkgs.system}; [
+      godot-4-8
+      godot-4-8-mono
+    ]);
+
+
 
     nixpkgs.config.android_sdk.accept_license = true;
 
