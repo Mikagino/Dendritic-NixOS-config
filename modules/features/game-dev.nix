@@ -107,7 +107,13 @@
 		};
 
 		home.packages = with pkgs; [
-			dotnetCorePackages.dotnet_9.sdk # For Godot-Mono VSCode-Extension CSharp
+      (
+      with dotnetCorePackages;
+        combinePackages [
+          dotnet_9.sdk
+          dotnet_10.sdk
+        ]
+      )
       scons
 			inputs.blender-cuda.packages."${pkgs.stdenv.hostPlatform.system}".default
 		];
