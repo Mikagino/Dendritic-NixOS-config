@@ -19,8 +19,9 @@
       gaming
       japanese-mozc
       locale
-      networking
       mika
+      networking
+      nix-ld
       nix-config
       nvidia
       printing
