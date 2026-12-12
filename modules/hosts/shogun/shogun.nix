@@ -9,7 +9,7 @@
   ...
 }: {
   # ----- Modules -----
-  flake.nixosConfigurations.hauptquartier = inputs.nixpkgs.lib.nixosSystem {
+  flake.nixosConfigurations.shogun = inputs.nixpkgs.lib.nixosSystem {
     modules = with self.nixosModules; [
       app-image
       audio
@@ -31,13 +31,13 @@
       unstable-overlay
     ]
     ++ [
-      self.nixosModules.hauptquartier
+      self.nixosModules.shogun
     ];
   };
 
   # ----- Host Setup -----
-  flake.nixosModules.hauptquartier = {
-    networking.hostName = "hauptquartier";
+  flake.nixosModules.shogun = {
+    networking.hostName = "shogun";
     system.stateVersion = "26.05";
 
     # ----- Hardware Config -----
