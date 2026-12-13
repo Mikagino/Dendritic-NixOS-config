@@ -19,10 +19,10 @@
     blender-cuda.url = "github:ProodjePindakaas/nix-warez?dir=blender";
 
     # Wwise binary in private repo
-    wwise = {
-      url = "github:Mikagino/Wwise-Executables";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
+    # wwise = {
+    #   url = "github:Mikagino/Wwise-Executables";
+    #   inputs.nixpkgs.follows = "nixpkgs";
+    # };
 
     # Secrets management
     sops-nix = {

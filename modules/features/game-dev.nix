@@ -7,7 +7,7 @@
   let
     androidComposition = pkgs.androidenv.composeAndroidPackages {
       platformToolsVersion = [
-        "37.0.0"
+        "37.0.3"
       ];
       buildToolsVersions = [
         "36.1.0"
@@ -43,10 +43,11 @@
       unstable.jdk # Java
       androidComposition.androidsdk
 
-			inputs.wwise.packages."${stdenv.hostPlatform.system}".wwise_2026_1_3_9276
+			# inputs.wwise.packages."${stdenv.hostPlatform.system}".wwise_2026_1_3_9276
 		]) ++ (with self.packages.${pkgs.system}; [
       godot-4-8
       godot-4-8-mono
+      wwise-2026-1-3
     ]);
 
 
