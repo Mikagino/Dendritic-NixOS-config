@@ -28,13 +28,6 @@ let
       };
     };
   };
-  sops.secrets.nix-netrc = {
-    sopsFile = ../features/secrets/github-netrc.yaml;
-    path = "/etc/nix/netrc";
-    owner = "root";
-    group = "root";
-    mode = "0400";
-  };
 in stdenv.mkDerivation rec {
   powner = "Mikagino";
   pname = "wwise"; # Fetches binaries from wwise-binaries --> https://github.com/Mikagino/wwise-binaries/releases
@@ -51,7 +44,7 @@ in stdenv.mkDerivation rec {
   binary = fetchArgs.${version}.${qualifier}.${stdenv.hostPlatform.system}.binaryName;
 
   # Fetch binary
-  src = builtins.fetchurl {
+  src = stdenv.fetchurlBoot {
     url = "https://github.com/${powner}/${pname}-binaries/releases/download/${version}-${qualifier}/${archive}.tar.xz";
     sha256 = fetchArgs.${version}.${qualifier}.${stdenv.hostPlatform.system}.sha256;
   };
@@ -157,6 +150,16 @@ in stdenv.mkDerivation rec {
 
   );
 in {
+  # sops setup for private fetching
+  # sops.secrets."nix-netrc" = {
+  #   sopsFile = ../features/secrets/github-netrc.yaml;
+  #   path = "/etc/nix/netrc";
+  #   owner = "root";
+  #   group = "root";
+  #   mode = "0400";
+  # };
+  # netrc-file = /etc/nix/netrc;
+
   perSystem = { pkgs, system, ... }: {
     packages.wwise-2026-1-3 = pkgs.callPackage package { version = "2026.1.3"; };
   };

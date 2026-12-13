@@ -11,6 +11,8 @@
   # ----- Modules -----
   flake.nixosConfigurations.shogun = inputs.nixpkgs.lib.nixosSystem {
     modules = with self.nixosModules; [
+      netrc # needs to be first because some modules use it
+
       app-image
       audio
       common
