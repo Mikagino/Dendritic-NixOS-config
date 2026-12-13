@@ -143,8 +143,7 @@
         "import-tree": "import-tree",
         "nixpkgs": "nixpkgs_2",
         "nixpkgs-unstable": "nixpkgs-unstable",
-        "sops-nix": "sops-nix",
-        "wwise": "wwise"
+        "sops-nix": "sops-nix"
       }
     },
     "sops-nix": {
@@ -164,26 +163,6 @@
       "original": {
         "owner": "Mic92",
         "repo": "sops-nix",
-        "type": "github"
-      }
-    },
-    "wwise": {
-      "inputs": {
-        "nixpkgs": [
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1793566983,
-        "narHash": "sha256-BhZqMBKEVIJGRoDLTTOXBUdWtNP5stquN4rSWmF8kGE=",
-        "owner": "Mikagino",
-        "repo": "Wwise-Executables",
-        "rev": "5bddc2c701759793f9f733d3cb7d4991b8e7657b",
-        "type": "github"
-      },
-      "original": {
-        "owner": "Mikagino",
-        "repo": "Wwise-Executables",
         "type": "github"
       }
     }

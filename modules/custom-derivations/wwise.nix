@@ -20,17 +20,26 @@ let
   fetchArgs = {
     "2026.1.3" = {
       "stable" = {
+        x86_64-linux = {
           archiveName = "Wwise-2026.1.3";
           binaryName = "Wwise-2026.1.3";
           sha256 = "";
+        };
       };
     };
   };
+  sops.secrets.nix-netrc = {
+    sopsFile = ../features/secrets/github-netrc.yaml;
+    path = "/etc/nix/netrc";
+    owner = "root";
+    group = "root";
+    mode = "0400";
+  };
 in stdenv.mkDerivation rec {
-  powner = "audiokinetic";
-  pname = "wwise"; # Fetches binaries from Wwise-Executables --> https://github.com/Mikagino/Wwise-Executables/releases
+  powner = "Mikagino";
+  pname = "wwise"; # Fetches binaries from wwise-binaries --> https://github.com/Mikagino/wwise-binaries/releases
   name = "${pname}-${version}"
-    + (if qualifier == "stable" then "" else "-${qualifier}")
+    + (if qualifier == "stable" then "" else "-${qualifier}");
 
   displayName = "Wwise"
     + (if qualifier == "stable"
@@ -42,8 +51,8 @@ in stdenv.mkDerivation rec {
   binary = fetchArgs.${version}.${qualifier}.${stdenv.hostPlatform.system}.binaryName;
 
   # Fetch binary
-  src = fetchurl {
-    url = "https://github.com/${powner}/${pname}-Executables/releases/download/${version}-${qualifier}/${archive}.tar.xz";
+  src = builtins.fetchurl {
+    url = "https://github.com/${powner}/${pname}-binaries/releases/download/${version}-${qualifier}/${archive}.tar.xz";
     sha256 = fetchArgs.${version}.${qualifier}.${stdenv.hostPlatform.system}.sha256;
   };
 
@@ -140,7 +149,7 @@ in stdenv.mkDerivation rec {
     description = "Audio authoring application for the development of interactive media.";
     downloadPage = "https://github.com/${powner}/${pname}-Executables/releases";
     maintainers = with maintainers; [ mikagino ];
-    platforms = [ "windows" ]; # <-- see https://nixos.org/manual/nixpkgs/stable/#var-meta-platforms
+    platforms = [ "x86_64-linux" ]; # <-- see https://nixos.org/manual/nixpkgs/stable/#var-meta-platforms
     mainProgram = name;
   };
 }
