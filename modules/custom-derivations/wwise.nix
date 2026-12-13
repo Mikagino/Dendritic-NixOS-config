@@ -23,11 +23,19 @@ let
         x86_64-linux = {
           archiveName = "Wwise-2026.1.3";
           binaryName = "Wwise-2026.1.3";
-          sha256 = "sha256:423c818104c8c0496bb6ec2a000be7aed8467705a23d7391e1dbb54f615ce625";
+          sha256 = "";
         };
       };
     };
   };
+  
+  fetchurlWithAuth = { url, sha256, ... }@attrs:
+      pkgs.fetchurl (attrs // {
+        inherit url sha256;
+        netrcPhase = ''
+          curlOpts="--netrc-file /etc/nix/netrc"
+        '';
+    });
 in stdenv.mkDerivation rec {
   powner = "Mikagino";
   pname = "wwise"; # Fetches binaries from wwise-binaries --> https://github.com/Mikagino/wwise-binaries/releases
@@ -44,9 +52,10 @@ in stdenv.mkDerivation rec {
   binary = fetchArgs.${version}.${qualifier}.${stdenv.hostPlatform.system}.binaryName;
 
   # Fetch binary
-  src = stdenv.fetchurlBoot {
+  src = pkgs.fetchurl {
     url = "https://github.com/${powner}/${pname}-binaries/releases/download/${version}-${qualifier}/${archive}.tar.xz";
     sha256 = fetchArgs.${version}.${qualifier}.${stdenv.hostPlatform.system}.sha256;
+    #curlOpts = "--netrc-file /etc/nix/netrc";
   };
 
   # Create desktop entry
