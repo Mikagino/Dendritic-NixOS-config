@@ -23,7 +23,7 @@ let
         x86_64-linux = {
           archiveName = "Wwise-2026.1.3";
           binaryName = "Wwise-2026.1.3";
-          sha256 = "";
+          sha256 = "sha256:423c818104c8c0496bb6ec2a000be7aed8467705a23d7391e1dbb54f615ce625";
         };
       };
     };
