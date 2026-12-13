@@ -11,13 +11,13 @@
   # ----- Modules -----
   flake.nixosConfigurations.shogun = inputs.nixpkgs.lib.nixosSystem {
     modules = with self.nixosModules; [
-      netrc # needs to be first because some modules use it
+      # netrc # needs to be first because some modules use it
+      game-dev # temp the first
 
       app-image
       audio
       common
       desktop-env
-      game-dev
       gaming
       japanese-mozc
       locale
