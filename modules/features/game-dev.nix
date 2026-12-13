@@ -30,10 +30,6 @@
   in
   {
 		environment.systemPackages = (with pkgs; [
-      unstable.godot-mono
-      godotPackages_4_7.godot-mono
-      godotPackages_4_6.godot-mono
-      
       # Android development packages
       unstable.android-studio
       unstable.android-tools
@@ -42,12 +38,10 @@
       #unstable.androidenv.androidPkgs.ndk-bundle
       unstable.jdk # Java
       androidComposition.androidsdk
-
-			# inputs.wwise.packages."${stdenv.hostPlatform.system}".wwise_2026_1_3_9276
 		]) ++ (with self.packages.${pkgs.system}; [
-      godot-4-8
       godot-4-8-mono
-      wwise-2026-1-3
+      godot-4-7-mono
+      # wwise-2026-1-3
     ]);
 
 
