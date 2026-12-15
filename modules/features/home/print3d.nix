@@ -9,15 +9,15 @@
   let
     owner = "Ultimaker";
     pname = "Cura";
-    version = "5.13.0";
-    appImageName = "UltiMaker-Cura-5.13.0-linux-X64.AppImage";
+    version = "5.14.1";
+    appImageName = "UltiMaker-Cura-5.14.1-linux-X64.AppImage";
 
     # Fetch AppImage (wrapType2 wont accept archives as source)
     src = pkgs.fetchurl {
       url = "https://github.com/${owner}/${pname}/releases/download/${version}/${owner}-${pname}-${version}-linux-X64.AppImage";
       # sometimes the path must be manually entered or modified (especially the asset's name):
       #     "https://github.com/Ultimaker/Cura/releases/download/5.13.0/UltiMaker-Cura-5.13.0-linux-X64.AppImage"
-      sha256 = "sha256:100f068127b2598167f00ba4db0e0699ded45adf97bbab2d22ff171a1e1ecc40"; # <-- dummy hash: after first compilation this line will give an error with the correct hash
+      sha256 = "sha256-/Ql59DrpAsqtcns5vXdNR4E4y5rtlajy8BF2bR2vlNg="; # <-- dummy hash: after first compilation this line will give an error with the correct hash
     };
 
     # Extract content from AppImage for creating a desktop file later
