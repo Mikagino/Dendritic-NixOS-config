@@ -2,6 +2,7 @@
 	...
 }: {
 	flake.nixosModules.japanese-mozc = { pkgs, lib, ... }: {
+    # https://wiki.nixos.org/wiki/Fcitx5
     i18n.inputMethod = {
       enable = true;
       type = "fcitx5";
@@ -16,7 +17,10 @@
 
         settings = {
           globalOptions.Behavior.ActiveByDefault = true;
-          inputMethod = {
+          inputMethod = { 
+            GroupOrder = {
+              "0" = "Default";
+            };
             "Groups/0" = {
               Name = "Default";
               "Default Layout" = "de";
