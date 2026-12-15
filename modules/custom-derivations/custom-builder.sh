@@ -1,0 +1,1 @@
+curl --fail "$url" --output "$out" -u "$MYSECRET"

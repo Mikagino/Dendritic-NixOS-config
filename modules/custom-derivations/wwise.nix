@@ -7,6 +7,7 @@ let
 {
   lib,
   stdenv,
+  stdenvNoCC,
   fetchurl,
   pkgs,
   unzip,
@@ -18,12 +19,21 @@ let
 let
   # Hierarchy: fetchArgs.${version}.${qualifier}.${stdenv.hostPlatform.system}.(archiveName|binaryName|sha256)
   fetchArgs = {
+    "2026.1.5" = {
+      "stable" = {
+        x86_64-linux = {
+          archiveName = "Wwise-2026.1.5";
+          binaryName = "Wwise-2026.1.5";
+          sha256 = "sha256-8c4wnD/ER89MWjHTCjBaeMyGq1RexGxW/LCY40VTLTg="; # use lib.fakeHash if you don't know the hash
+        };
+      };
+    };
     "2026.1.3" = {
       "stable" = {
         x86_64-linux = {
           archiveName = "Wwise-2026.1.3";
           binaryName = "Wwise-2026.1.3";
-          sha256 = "";
+          sha256 = "sha256-QjyBgQTIwElrtuwqAAvnrthGdwWiPXOR4du1T2Fc5iU=";
         };
       };
     };
@@ -36,6 +46,29 @@ let
           curlOpts="--netrc-file /etc/nix/netrc"
         '';
     });
+  
+  customFetch = { url, sha256, ... }@attrs:
+    stdenvNoCC.mkDerivation ({
+      name = "custom-fetcher";
+
+      url = url;
+      outputHashAlgo = "sha256";
+      outputHash = sha256;
+      phases = "buildPhase";
+      builder = ./custom-builder.sh;
+      #nativeBuildInputs = [ curl ];
+      preferLocalBuild = true;
+      impureEnvVars = [ "MYSECRET" ];
+    });
+
+  # sops setup for private fetching
+  sops.secrets."nix-netrc" = {
+    sopsFile = ../features/secrets/github-netrc.yaml;
+    path = "/etc/nix/netrc";
+    owner = "root";
+    group = "root";
+    mode = "0400";
+  };
 in stdenv.mkDerivation rec {
   powner = "Mikagino";
   pname = "wwise"; # Fetches binaries from wwise-binaries --> https://github.com/Mikagino/wwise-binaries/releases
@@ -52,7 +85,13 @@ in stdenv.mkDerivation rec {
   binary = fetchArgs.${version}.${qualifier}.${stdenv.hostPlatform.system}.binaryName;
 
   # Fetch binary
-  src = pkgs.fetchurl {
+  # src = stdenv.fetchurlBoot {
+  #   url = "https://github.com/${powner}/${pname}-binaries/releases/download/${version}-${qualifier}/${archive}.tar.xz";
+  #   sha256 = fetchArgs.${version}.${qualifier}.${stdenv.hostPlatform.system}.sha256;
+  #   #curlOpts = "--netrc-file /etc/nix/netrc";
+  # };
+  src = customFetch {
+    inherit name;
     url = "https://github.com/${powner}/${pname}-binaries/releases/download/${version}-${qualifier}/${archive}.tar.xz";
     sha256 = fetchArgs.${version}.${qualifier}.${stdenv.hostPlatform.system}.sha256;
     #curlOpts = "--netrc-file /etc/nix/netrc";
@@ -90,13 +129,16 @@ in stdenv.mkDerivation rec {
 
   monoStarter = pkgs.writeShellScript "${name}.sh" '''';
 
-  nativeBuildInputs = [ unzip ];
+  #nativeBuildInputs = [ tar ];
 
   buildInputs = [ ];
 
   # 1. Unpack Phase:
   unpackPhase = ''
-      unzip $src -d $name
+      cd $out
+      curl -u mikagino:${sops.secrets."nix-netrc/password"} -L "https://github.com/${powner}/${pname}-binaries/releases/download/${version}-${qualifier}/${archive}.tar.xz" > ${archive}.tar.xz
+
+      tar xvf ${archive}.tar.xz $name
       cd $name/
   '';
 
@@ -159,17 +201,10 @@ in stdenv.mkDerivation rec {
 
   );
 in {
-  # sops setup for private fetching
-  # sops.secrets."nix-netrc" = {
-  #   sopsFile = ../features/secrets/github-netrc.yaml;
-  #   path = "/etc/nix/netrc";
-  #   owner = "root";
-  #   group = "root";
-  #   mode = "0400";
-  # };
   # netrc-file = /etc/nix/netrc;
 
   perSystem = { pkgs, system, ... }: {
+    packages.wwise-2026-1-5 = pkgs.callPackage package { version = "2026.1.5"; };
     packages.wwise-2026-1-3 = pkgs.callPackage package { version = "2026.1.3"; };
   };
 }

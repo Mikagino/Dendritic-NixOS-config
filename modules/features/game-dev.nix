@@ -41,7 +41,7 @@
 		]) ++ (with self.packages.${pkgs.system}; [
       godot-4-8-mono
       godot-4-7-mono
-      # wwise-2026-1-3
+      wwise-2026-1-5
     ]);
 
 
@@ -109,7 +109,7 @@
           dotnet_10.sdk
         ]
       )
-      scons
+      scons # for building blender
 			inputs.blender-cuda.packages."${pkgs.stdenv.hostPlatform.system}".default
 		];
 

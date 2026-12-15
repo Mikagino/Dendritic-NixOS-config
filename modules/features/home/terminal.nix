@@ -8,6 +8,7 @@
       neovim
       tldr
       screenfetch
+      nurl
       #nix-output-monitor
     ];
 
