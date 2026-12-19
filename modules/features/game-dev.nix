@@ -41,7 +41,7 @@
 		]) ++ (with self.packages.${pkgs.system}; [
       godot-4-8-mono
       godot-4-7-mono
-      wwise-2026-1-5
+      #wwise-2026-1-5
     ]);
 
 
