@@ -35,7 +35,7 @@
     # https://mangowm.github.io/docs/wm/nix-options/
     # mango = {
     #   url = "github:mangowm/mango";
-    #   inputs.nixpkgs.follows = "nixpkgs";
+    #   inputs.nixpkgs.follows = "nixpkgs-unstable";
     # };
   };
 

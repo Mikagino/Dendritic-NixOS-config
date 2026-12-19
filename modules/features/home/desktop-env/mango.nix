@@ -2,13 +2,33 @@
 	inputs,
 	...
 }: {
-	flake.nixosModules.mango = { pkgs, ... }: {
-    environment.systemPackages = with pkgs; [
-			mango
-		];
-  };
+	# flake.nixosModules.mango = { pkgs, ... }: {
+		
+  # };
 
 	flake.homeModules.mango = {pkgs, ... }: {
+		# imports = [
+		# 	inputs.mangowm.nixosModules.mango
+		# 	# .. other imports ...
+		# ];
+		
+    programs.mango.enable = true;
+
+		# Start mango on login
+		services.greetd = {
+			enable = true;
+			settings = {
+				initial_session = {
+					command = "mango";
+					user = "your-username"; # auto-login on first start, no password required
+				};
+				default_session = {
+					command = "${pkgs.greetd.tuigreet}/bin/tuigreet --cmd mango";
+					user = "greeter";
+				};
+			};
+		};
+		
 		# imports = [
 		# 	inputs.mango.hmModules.mango
 		# ];

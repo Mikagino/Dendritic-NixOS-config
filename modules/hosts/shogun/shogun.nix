@@ -22,7 +22,7 @@
       gaming
       japanese-mozc
       locale
-      mango
+      # mango
       mika
       networking
       nix-ld
