@@ -19,7 +19,6 @@
       app-image
       audio
       common
-      desktop-env
       gaming
       japanese-mozc
       locale

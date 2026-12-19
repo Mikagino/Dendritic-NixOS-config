@@ -29,6 +29,14 @@
       url = "github:Mic92/sops-nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    
+    # Mango window manager
+    # https://wiki.nixos.org/wiki/Mango
+    # https://mangowm.github.io/docs/wm/nix-options/
+    mango = {
+      url = "github:mangowm/mango";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs = inputs:
