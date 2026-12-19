@@ -2,11 +2,7 @@
 	inputs,
 	...
 }: {
-	# flake.nixosModules.mango = { pkgs, ... }: {
-		
-  # };
-
-	flake.homeModules.mango = {pkgs, ... }: {
+	flake.nixosModules.mango = { pkgs, ... }: {
 		# imports = [
 		# 	inputs.mangowm.nixosModules.mango
 		# 	# .. other imports ...
@@ -28,6 +24,9 @@
 				};
 			};
 		};
+  };
+
+	flake.homeModules.mango = {pkgs, ... }: {
 		
 		# imports = [
 		# 	inputs.mango.hmModules.mango
