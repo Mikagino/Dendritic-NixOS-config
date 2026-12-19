@@ -12,6 +12,8 @@
   flake.nixosConfigurations.shogun = inputs.nixpkgs.lib.nixosSystem {
     modules = with self.nixosModules; [
       # netrc # needs to be first because some modules use it
+      sops
+      
       game-dev # temp the first
 
       app-image
@@ -29,7 +31,6 @@
       printing
       python
       shell-aliases
-      sops
       unstable-overlay
     ]
     ++ [
@@ -63,6 +64,7 @@
     # ----- Disks -----
     boot.supportedFilesystems = [ "ntfs" ];
 
+    # System
     fileSystems."/" = {
       device = "/dev/disk/by-uuid/3ecbe42b-4860-46ca-8494-9fbc1143e129";
       fsType = "btrfs";
@@ -86,9 +88,16 @@
       options = [ "fmask=0077" "dmask=0077" ];
     };
 
-    fileSystems."M2-btrfs" = {
+    # M2-btrfs
+    fileSystems."/mnt/nvme0n1p2" = {
       device = "/dev/disk/by-uuid/425abde1-51d6-471b-9b9e-5797780c0153";
       fsType = "btrfs";
+    };
+    
+    # Datas (NTFS)
+    fileSystems."/mnt/sdb2" = {
+      device = "/dev/disk/by-uuid/A6CC30C2CC308F15";
+      fsType = "ntfs3";
     };
 
     # ----- Swap (optional) -----
