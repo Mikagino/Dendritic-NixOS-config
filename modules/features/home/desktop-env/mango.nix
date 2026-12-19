@@ -1,3 +1,6 @@
+# https://mangowm.github.io/docs/wm/nix-options/
+# https://wiki.nixos.org/wiki/Mango
+# https://github.com/mangowm/mango/wiki/
 {
 	inputs,
 	...
@@ -7,21 +10,17 @@
 		# 	inputs.mangowm.nixosModules.mango
 		# 	# .. other imports ...
 		# ];
-		
+
+		services.displayManager.sddm.enable = true; # default display manager https://wiki.nixos.org/wiki/SDDM
     programs.mango.enable = true;
 
-		# Start mango on login
-		services.greetd = {
-			enable = true;
-			settings = {
-				initial_session = {
-					command = "mango";
-					user = "your-username"; # auto-login on first start, no password required
-				};
-				default_session = {
-					command = "${pkgs.greetd.tuigreet}/bin/tuigreet --cmd mango";
-					user = "greeter";
-				};
+		# Option B — Display manager autologin: Autologin via an existing display manager (e.g. SDDM, GDM).
+		# addLoginEntry (default: true) automatically registers mango as a session.
+		services.displayManager = {
+			defaultSession = "mango"; # derived from mango.desktop filename
+			autoLogin = {
+				enable = true;
+				user = "your-username";
 			};
 		};
   };
