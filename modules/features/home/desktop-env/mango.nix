@@ -2,10 +2,16 @@
 	inputs,
 	...
 }: {
-	flake.homeModules.mango = {pkgs, ... }: {
-		imports = [
-			inputs.mango.hmModules.mango
+	flake.nixosModules.mango = { pkgs, ... }: {
+    environment.systemPackages = with pkgs; [
+			mango
 		];
+  };
+
+	flake.homeModules.mango = {pkgs, ... }: {
+		# imports = [
+		# 	inputs.mango.hmModules.mango
+		# ];
 
 		wayland.windowManager.mango = {
 			enable = true;

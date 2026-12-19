@@ -33,10 +33,10 @@
     # Mango window manager
     # https://wiki.nixos.org/wiki/Mango
     # https://mangowm.github.io/docs/wm/nix-options/
-    mango = {
-      url = "github:mangowm/mango";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
+    # mango = {
+    #   url = "github:mangowm/mango";
+    #   inputs.nixpkgs.follows = "nixpkgs";
+    # };
   };
 
   outputs = inputs:
