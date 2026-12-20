@@ -7,11 +7,30 @@
 	...
 }: {
   flake.nixosModules.mango = { config, pkgs, ... }: {
+    imports = [
+      inputs.mangowm.nixosModules.mango
+    ];
+
     # default display manager https://wiki.nixos.org/wiki/SDDM for login
     services.displayManager.sddm.enable = true;
     services.displayManager.sddm.wayland.enable = true;
 
     programs.mango.enable = true;
+
+    # Option A — greetd: Autologin on first start; login screen after logout.
+    services.greetd = {
+      enable = true;
+      settings = {
+        initial_session = {
+          command = "mango";
+          user = "your-username"; # auto-login on first start, no password required
+        };
+        default_session = {
+          command = "${pkgs.tuigreet}/bin/tuigreet --cmd mango";
+          user = "greeter";
+        };
+      };
+    };
   };
 
   flake.homeModules.mango = { pkgs, ... }: {
@@ -19,23 +38,13 @@
     	inputs.mangowm.hmModules.mango
       inputs.mangobar.homeManagerModules.default
     ];
-
-
-    # Option B — Display manager autologin: Autologin via an existing display manager (e.g. SDDM, GDM).
-    # addLoginEntry (default: true) automatically registers mango as a session.
-    services.displayManager = {
-      defaultSession = "mango"; # derived from mango.desktop filename
-      autoLogin = {
-        enable = true;
-        user = "your-username";
-      };
-    };
   
     wayland.windowManager.mango = {
       enable = true;
       settings = {
         animations = 0;
         border_color="0x595959aa";
+        "exec_once"="mangobar";
         bind = [
           "SUPER,r,reload_config"
           "SUPER,space,spawn,fuzzel"

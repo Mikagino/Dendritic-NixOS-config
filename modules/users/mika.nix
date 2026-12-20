@@ -29,13 +29,14 @@
 			gaming
 			git
 			kitty
-			# mango
+			mango
 			messengers
 			mika
 			office
       nix-config
 			print3d
 			sops
+			stylix
 			terminal
       unstable-overlay
 		];

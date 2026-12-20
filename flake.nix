@@ -33,17 +33,24 @@
     # Mango window manager
     # https://wiki.nixos.org/wiki/Mango
     # https://mangowm.github.io/docs/wm/nix-options/
-    # mangowm = {
-    #   url = "github:mangowm/mango";
-    #   inputs.nixpkgs.follows = "nixpkgs-unstable";
-    # };
+    mangowm = {
+      url = "github:mangowm/mango";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
 
-    # # Mango wayland bar
-    # # https://github.com/mangowm/mangobar/wiki/
-    # mangobar = {
-    #   url = "github:mangowm/mangobar";
-    #   inputs.nixpkgs.follows = "nixpkgs-unstable";
-    # };
+    # Mango wayland bar
+    # https://github.com/mangowm/mangobar/wiki/
+    mangobar = {
+      url = "github:mangowm/mangobar";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
+    # Stylix (Theming Framework) 
+    # https://nix-community.github.io/stylix/
+    stylix = {
+      url = "github:nix-community/stylix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs = inputs:
