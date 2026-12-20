@@ -22,7 +22,6 @@
 		modules = with self.homeModules; [
 			anki
 			audio-editing
-			# blender
 			common
 			draw
 			electronics
@@ -34,11 +33,11 @@
 			messengers
 			mika
 			office
-      		nix-config
+      nix-config
 			print3d
 			sops
 			terminal
-      		unstable-overlay
+      unstable-overlay
 		];
 	};
 
