@@ -3,10 +3,16 @@
 # https://github.com/mangowm/mango/wiki/
 {
 	inputs,
+  config,
 	...
 }: {
-  # flake.nixosModules.mango = { pkgs, ... }: {
-  # };
+  flake.nixosModules.mango = { config, pkgs, ... }: {
+    # default display manager https://wiki.nixos.org/wiki/SDDM for login
+    services.displayManager.sddm.enable = true;
+    services.displayManager.sddm.wayland.enable = true;
+
+    programs.mango.enable = true;
+  };
 
   flake.homeModules.mango = { pkgs, ... }: {
     imports = [
@@ -14,11 +20,6 @@
       inputs.mangobar.homeManagerModules.default
     ];
 
-    # default display manager https://wiki.nixos.org/wiki/SDDM for login
-    services.displayManager.sddm.enable = true;
-    services.displayManager.sddm.wayland.enable = true;
-
-    programs.mango.enable = true;
 
     # Option B — Display manager autologin: Autologin via an existing display manager (e.g. SDDM, GDM).
     # addLoginEntry (default: true) automatically registers mango as a session.

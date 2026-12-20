@@ -11,17 +11,16 @@
   # ----- Modules -----
   flake.nixosConfigurations.shogun = inputs.nixpkgs.lib.nixosSystem {
     modules = with self.nixosModules; [
-      # netrc # needs to be first because some modules use it
-      sops
-      
-      game-dev # temp the first
 
       app-image
       audio
       common
+      game-dev
       gaming
       japanese-mozc
+			kde
       locale
+      # mango
       mika
       networking
       nix-ld
@@ -30,6 +29,7 @@
       printing
       python
       shell-aliases
+      sops
       unstable-overlay
     ]
     ++ [
