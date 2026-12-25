@@ -51,7 +51,18 @@
       url = "github:nix-community/stylix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    
+    # Desktop shell
+    # https://docs.noctalia.dev/noctalia
+    noctalia = {
+      url = "github:noctalia-dev/noctalia/cachix";
+    };
   };
+
+  # nixConfig = {
+  #   extra-substituters = [ "https://noctalia.cachix.org" ];
+  #   extra-trusted-public-keys = [ "noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4=" ];
+  # };
 
   outputs = inputs:
     inputs.flake-parts.lib.mkFlake { inherit inputs ; }
