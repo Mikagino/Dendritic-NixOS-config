@@ -65,7 +65,7 @@
        # Screen sharing
       xdg-desktop-portal-wlr
       pipewire
-      rofi # picker
+      # rofi # picker
 
       wl-clipboard # Copy/Paste
       mako # Notification utility
@@ -123,25 +123,39 @@
     ];
 
     ###### Noctalia (desktop shell) ############
-    # programs.noctalia = {
-    #   enable = true;
-    #   settings = {
-    #     theme = {
-    #       mode = "dark";
-    #       sync_color_scheme = true;
-    #       # source = "builtin";
-    #       # builtin = "Catppuccin";
-    #     };
-    #   };
-    # };
+    programs.noctalia = {
+      enable = true;
+      settings = {
+        theme = {
+          mode = "dark";
+          sync_color_scheme = true;
+          # source = "builtin";
+          # builtin = "Catppuccin";
+        };
+        bar = {
+          order = [ "default" ];
+          default = {
+            position = "bottom";
+            thickness = 35;
+            scale = 1.1;
+            start = [ "session" "launcher" "wallpaper" "workspaces" ];
+            center = [ "clock" ];
+            end = [ "media" "tray" "notifications" "clipboard" "network" "bluetooth" "volume" "brightness" "battery" ];
+          };
+        };
+      };
+    };
   
+    ##### Mango Window Manager #####
+    # https://mangowm.github.io/docs/wm/
     wayland.windowManager.mango = {
       enable = true;
       settings = {
-        animations = 1;
+        animations = 0;
         border_color="0x595959aa";
         "exec_once"= [
-          "mangobar"
+          "noctalia"
+          # "mangobar"
           "fcitx5"
           "awww-daemon"
         ];
@@ -150,7 +164,8 @@
           "SUPER,r,reload_config" # R for reload
 
           # Open/close apps
-          "SUPER,Space,spawn,fuzzel" # Space for search
+          # "SUPER,Space,spawn,fuzzel" # Space for fuzzel search
+          "SUPER,space,spawn,noctalia msg panel-toggle launcher" # Space for noctalia launcher (app search)
           "SUPER,Return,spawn,kitty" # Return for "start to write"
           "SUPER,e,spawn,dolphin" # E for explorer (from windows whoops)
           "CTRL,q,killclient" # Q for quit
@@ -163,7 +178,7 @@
         ];
 
         env = [
-          "GTK_IM_MODULE,fcitx"
+          # "GTK_IM_MODULE,fcitx"
           "QT_IM_MODULE,fcitx"
           "QT_IM_MODULES,wayland;fcitx"
           "SDL_IM_MODULE,fcitx"
@@ -198,46 +213,48 @@
       };
     };
 
-    services.mangobar = {
-      enable = true;
-      systemdTarget = "mango.target";
-      settings = {
-        reload_style_on_change = true;
-        modules-left = [
-                          "workspaces"
-                          #"taskbar"
-                          "window"
-                        ];
-        modules-right = [
-                          "tray"
-                          "network"
-                          "pulseaudio"
-                          "cpu"
-                          "temperature"
-                          "backlight"
-                          "clock"
-                         # "custom/notification"
-                         # "custom/power"
-                        ];
-        "workspaces" = {
-          "num-tags" = 9;
-          "hide-vacant" = true;
-          "tag-labels" = [ "一" "二" "三" "四" "五" "六" "七" "八" "九" ];
-        };
-        "window" = {
-          format = { };
-        };
-        "taskbar" = {
-          "format" = "{icon}";
-          "icon-size" = 22;
-          "all-outputs" = false;
-          "tooltip-format" = "{title}";
-          "markup" = true;
-          "on-click" = "activate";
-          "on-click-right" = "close";
-          "ignore-list" = ["Rofi" "wofi"];
-        };
-      };
-    };
+    ##### Mangobar #####
+    # https://mangowm.github.io/docs/bar/
+    # services.mangobar = {
+    #   enable = true;
+    #   systemdTarget = "mango.target";
+    #   settings = {
+    #     reload_style_on_change = true;
+    #     modules-left = [
+    #                       "workspaces"
+    #                       #"taskbar"
+    #                       "window"
+    #                     ];
+    #     modules-right = [
+    #                       "tray"
+    #                       "network"
+    #                       "pulseaudio"
+    #                       "cpu"
+    #                       "temperature"
+    #                       "backlight"
+    #                       "clock"
+    #                      # "custom/notification"
+    #                      # "custom/power"
+    #                     ];
+    #     "workspaces" = {
+    #       "num-tags" = 9;
+    #       "hide-vacant" = true;
+    #       "tag-labels" = [ "一" "二" "三" "四" "五" "六" "七" "八" "九" ];
+    #     };
+    #     "window" = {
+    #       format = { };
+    #     };
+    #     "taskbar" = {
+    #       "format" = "{icon}";
+    #       "icon-size" = 22;
+    #       "all-outputs" = false;
+    #       "tooltip-format" = "{title}";
+    #       "markup" = true;
+    #       "on-click" = "activate";
+    #       "on-click-right" = "close";
+    #       "ignore-list" = ["Rofi" "wofi"];
+    #     };
+    #   };
+    # };
   };
 }
