@@ -29,7 +29,7 @@
       printing
       python
       shell-aliases
-      stylix
+      # stylix
       sops
       unstable-overlay
     ]

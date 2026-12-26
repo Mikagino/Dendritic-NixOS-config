@@ -16,7 +16,7 @@
 				# scrollback_lines = 1000;
 				# enable_audio_bell = "no";
 				# cursor_shape = "block";
-				confirm_os_window_close = 1;
+				confirm_os_window_close = 0;
 				sync_to_monitor = "yes";
 
 				# Tab bar
