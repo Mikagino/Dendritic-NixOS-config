@@ -24,12 +24,6 @@
       # MOST IMPORTANT PACKAGE! KEEP IN CONFIG AT ALL COST!
       # haskellPackages.Fortnite-Hack-Cheats-Free-V-Bucks-Generator
     ];
-
-    environment.plasma6.excludePackages = with pkgs.kdePackages; [
-        konsole
-        oxygen
-        plasma-browser-integration
-      ];
   };
 
 	flake.homeModules.common = {pkgs, ... }: {
