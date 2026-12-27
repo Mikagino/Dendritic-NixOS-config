@@ -92,12 +92,14 @@
     fileSystems."/mnt/nvme0n1p2" = {
       device = "/dev/disk/by-uuid/425abde1-51d6-471b-9b9e-5797780c0153";
       fsType = "btrfs";
+      options = [ "x-gvfs-show" "x-gvfs-name=M2-btrfs" ]; # %20 for spaces
     };
     
     # Datas (NTFS)
     fileSystems."/mnt/sdb2" = {
       device = "/dev/disk/by-uuid/A6CC30C2CC308F15";
       fsType = "ntfs3";
+      options = [ "x-gvfs-show" "x-gvfs-name=Datas" ];
     };
 
     # ----- Swap (optional) -----

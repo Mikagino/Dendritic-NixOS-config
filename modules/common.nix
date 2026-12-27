@@ -14,11 +14,12 @@
       kitty
       #nixfmt
       unstable.vscode
+      fastfetch
 
       # kde packages
-      kdePackages.ark
-			kdePackages.dolphin
-			kdePackages.filelight
+      # kdePackages.ark
+			# kdePackages.dolphin
+			# kdePackages.filelight
       kdePackages.partitionmanager
 
       # MOST IMPORTANT PACKAGE! KEEP IN CONFIG AT ALL COST!

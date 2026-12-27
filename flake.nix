@@ -62,6 +62,9 @@
       url = "github:noctalia-dev/noctalia-greeter";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    # noctalia file manager
+    luciole.url = "github:noctalia-dev/luciole";
   };
 
   # nixConfig = {

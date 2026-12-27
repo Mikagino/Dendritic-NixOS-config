@@ -12,6 +12,7 @@
       inputs.mangowm.nixosModules.mango
       inputs.noctalia.nixosModules.default
       inputs.noctalia-greeter.nixosModules.default
+      # inputs.luciole.nixosModules.default
     ];
 
     # default display manager https://wiki.nixos.org/wiki/SDDM for login
@@ -113,6 +114,23 @@
     #   # windowManager.mango.enable = true;
     # };
     # services.displayManager.defaultSession = "xfce";
+
+    # Luciole (Noctalia file picker)
+    # https://docs.noctalia.dev/luciole/file-picker/#file-picker-on-nixos
+    # programs.luciole.enable = true;
+    # services.gvfs.enable = true;
+
+    xdg.portal = {
+      enable = true;
+      extraPortals = [
+        inputs.luciole.packages.${pkgs.stdenv.hostPlatform.system}.default
+        pkgs.xdg-desktop-portal-gtk
+      ];
+      config.common = {
+        default = [ "gtk" ];
+        "org.freedesktop.impl.portal.FileChooser" = [ "luciole" "gtk" ];
+      };
+    };
   };
 
 
@@ -167,7 +185,7 @@
           # "SUPER,Space,spawn,fuzzel" # Space for fuzzel search
           "SUPER,space,spawn,noctalia msg panel-toggle launcher" # Space for noctalia launcher (app search)
           "SUPER,Return,spawn,kitty" # Return for "start to write"
-          "SUPER,e,spawn,dolphin" # E for explorer (from windows whoops)
+          "SUPER,e,spawn,luciole" # E for explorer (from windows whoops)
           "CTRL,q,killclient" # Q for quit
 
           # Window management
