@@ -18,9 +18,9 @@
       game-dev
       gaming
       japanese-mozc
-			# kde
+			kde
       locale
-      mango
+      # mango
       mika
       networking
       nix-ld

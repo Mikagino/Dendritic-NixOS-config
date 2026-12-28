@@ -29,7 +29,7 @@
 			gaming
 			git
 			kitty
-			mango
+			# mango
 			messengers
 			mika
 			office
