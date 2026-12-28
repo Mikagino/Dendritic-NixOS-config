@@ -257,7 +257,7 @@ in stdenv.mkDerivation rec {
     name = pname;
     type = "Application";
     desktopName = displayName;
-    exec = if dotnet then "${name}-d/${name} %f" else "${name} %f";
+    exec = if dotnet then "/run/current-system/sw/bin/${name}-d/${name} %f" else "${name} %f";
     icon = name;
     terminal = false;
     genericName = "Libre game engine";
@@ -325,7 +325,8 @@ in stdenv.mkDerivation rec {
     chmod 555 $out/bin/${name}
     install -m 444 -D ${desktopEntry}/share/applications/${pname}.desktop -T $out/share/applications/org.${powner}.${name}.desktop
     substituteInPlace $out/share/applications/org.${powner}.${name}.desktop \
-    --replace 'Version=1.4' 'Version=${version}'
+    --replace 'Version=1.5' 'Version=${version}'
+    chmod 555 $out/share/applications/org.${powner}.${name}.desktop
     mkdir -p $out/share/icons/hicolor/scalable/apps
     cp ${icon} $out/share/icons/hicolor/scalable/apps/${name}.svg
   '' else ''
@@ -335,7 +336,8 @@ in stdenv.mkDerivation rec {
     chmod 555 $out/bin/${name}
     install -m 444 -D ${desktopEntry}/share/applications/${pname}.desktop -T $out/share/applications/org.${powner}.${name}.desktop
     substituteInPlace $out/share/applications/org.${powner}.${name}.desktop \
-    --replace 'Version=1.4' 'Version=${version}'
+    --replace 'Version=1.5' 'Version=${version}'
+    chmod 555 $out/share/applications/org.${powner}.${name}.desktop
     mkdir -p $out/share/icons/hicolor/scalable/apps
     cp ${icon} $out/share/icons/hicolor/scalable/apps/${name}.svg
   '';

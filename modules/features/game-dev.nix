@@ -80,7 +80,7 @@
             "editor.formatOnPaste" = true;
           };
 
-          "godotTools.editorPath.godot4" = "godot-mono";
+          "godotTools.editorPath.godot4" = "/run/current-system/sw/bin/godot-4.8-mono-d/godot-4.8-mono"; # <-- ideally the newest version or one of the newer ones
           "godotTools.lsp.serverPort" = 6005; # port should match your Godot configuration
         };
 
