@@ -28,6 +28,7 @@
       nvidia
       printing
       python
+      rust
       shell-aliases
       # stylix
       sops
