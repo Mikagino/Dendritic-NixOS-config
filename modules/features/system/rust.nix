@@ -7,6 +7,8 @@
     environment.systemPackages = with pkgs; [
       rustc
       cargo
+      gcc
+      pkg-config
     ];
   };
 }
