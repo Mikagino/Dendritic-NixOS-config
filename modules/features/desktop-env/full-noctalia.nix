@@ -11,8 +11,8 @@
     imports = [
       inputs.noctalia.nixosModules.default
       inputs.noctalia-greeter.nixosModules.default
+      inputs.luciole.nixosModules.default
       inputs.umbriel.nixosModules.default
-      # inputs.luciole.nixosModules.default
     ];
 
     # default display manager https://wiki.nixos.org/wiki/SDDM for login
