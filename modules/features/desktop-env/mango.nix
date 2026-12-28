@@ -217,13 +217,15 @@
           "name:HDMI-A-1,x:1920,y:300"
         ];
 
-        # Fix blur for electron/chromium apps
+        #https://github.com/mangowm/mango/wiki/window-management-rules
         window_rule = [
+          # Fix blur for electron/chromium apps
           "force_fake_maximize:1,app_id:code"
           "force_fake_maximize:1,app_id:firefox"
+          "is_overlay:1,is_floating:1,app_id:Pomodoro War"
         ];
 
-        # Windows
+        # Window customization
         exchange_cross_monitor = 1;
         unfocused_opacity = 0.95;
         focused_opacity = 0.99;
