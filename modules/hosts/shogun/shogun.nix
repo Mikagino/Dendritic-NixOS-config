@@ -11,16 +11,19 @@
   # ----- Modules -----
   flake.nixosConfigurations.shogun = inputs.nixpkgs.lib.nixosSystem {
     modules = with self.nixosModules; [
+			### Desktop manager ###
+      # kde
+      # mango
+      full-noctalia
 
+      ### Modules ###
       app-image
       audio
       common
       game-dev
       gaming
       japanese-mozc
-			kde
       locale
-      # mango
       mika
       networking
       nix-ld

@@ -52,6 +52,9 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     
+    ###########################################################################
+    ##### Noctalia dev #####
+    ###########################################################################
     # Desktop shell
     # https://docs.noctalia.dev/noctalia
     noctalia = {
@@ -63,8 +66,9 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    # noctalia file manager
-    luciole.url = "github:noctalia-dev/luciole";
+    luciole.url = "github:noctalia-dev/luciole"; # File manager
+
+    umbriel.url = "github:noctalia-dev/umbriel"; # Window manager
   };
 
   # nixConfig = {

@@ -20,6 +20,11 @@
 		inputs.home-manager.lib.homeManagerConfiguration {
 		pkgs = import inputs.nixpkgs {system = "x86_64-linux";};
 		modules = with self.homeModules; [
+			### Desktop manager ###
+			# mango
+      full-noctalia
+			
+      ### Modules ###
 			anki
 			audio-editing
 			common
@@ -29,7 +34,6 @@
 			gaming
 			git
 			kitty
-			# mango
 			messengers
 			mika
 			office
