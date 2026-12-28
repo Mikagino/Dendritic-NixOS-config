@@ -16,8 +16,8 @@
     ];
 
     # default display manager https://wiki.nixos.org/wiki/SDDM for login
-    services.displayManager.sddm.enable = true;
-    services.displayManager.sddm.wayland.enable = true;
+    # services.displayManager.sddm.enable = true;
+    # services.displayManager.sddm.wayland.enable = true;
 
     services.displayManager.noctalia-greeter = {
       enable = true;
@@ -76,11 +76,61 @@
   };
 
 
-  flake.homeModules.full-noctalia = { pkgs, ... }: {
+  flake.homeModules.full-noctalia = { pkgs, ... }:
+  let
+    makeCursor = { package, name, ... }: {
+        enable = true;
+        name = name;
+        package = package;
+        size = 42;
+        gtk.enable = true;
+    };
+  in
+  {
     imports = [
+      inputs.umbriel.homeModules.default
     ];
 
-    ###### Noctalia (desktop shell) ############
+    ##### Custom cursor #####
+    # home.packages = with pkgs; [
+    # #   comixcursors.Opaque_Red
+    # #   phinger-cursors
+    #   catppuccin-cursors.macchiatoMauve
+    # ];
+
+    # home.pointerCursor = makeCursor { package = pkgs.comixcursors.Opaque_Red; name = "ComixCursors-Opaque-Red"; };
+    # home.pointerCursor = makeCursor { package = pkgs.phinger-cursors; name = "phinger-cursors-dark"; };
+    # home.pointerCursor = makeCursor { package = pkgs.comixcursors.Opaque_Black; name = "ComixCursors-Opaque-Black"; };
+    home.pointerCursor = makeCursor { package = pkgs.catppuccin-cursors.macchiatoMauve; name = "macchiatoMauve"; };
+    
+
+    # home.file.".icons/default".source = "${pkgs.vanilla-dmz}/share/icons/Vanilla-DMZ";
+    # home.file.".icons/default".source = "${pkgs.comixcursors}/share/icons/comixcursor"; 
+    
+    # home.pointerCursor.enable = true;
+    # home.pointerCursor =
+    # let
+    #   getFrom = url: hash: name: {
+    #     gtk.enable = true;
+    #     x11.enable = true;
+    #     name = name;
+    #     size = 48;
+    #     package = pkgs.runCommand "moveUp" { } ''
+    #       mkdir -p $out/share/icons
+    #       ln -s ${
+    #         pkgs.fetchzip {
+    #           url = url;
+    #           hash = hash;
+    #         }
+    #       } $out/share/icons/${name}
+    #     '';
+    #   };
+    # in
+    # getFrom "https://github.com/ful1e5/fuchsia-cursor/releases/download/v2.0.0/Fuchsia-Pop.tar.gz"
+    #   "sha256-BvVE9qupMjw7JRqFUj1J0a4ys6kc9fOLBPx2bGaapTk="
+    #   "Fuchsia-Pop";
+
+    ###### Noctalia (desktop shell & bar) ######
     programs.noctalia = {
       enable = true;
       settings = {
@@ -90,32 +140,222 @@
           # source = "builtin";
           # builtin = "Catppuccin";
         };
+
+        # dock = { 
+        #   enabled = true;
+        #   pinned = [ "firefox" "luciole" ];
+        # };
+
+        ##### Custom widgets #####
+        widget.cpu-graph = {
+          type = "sysmon";
+          stat = "cpu_usage";
+          visualization = "graph";
+          show_value = true;
+        };
+        widget.gpu-graph = {
+          type = "sysmon";
+          stat = "gpu_usage";
+          visualization = "graph";
+          show_value = true;
+        };
+        widget.ram-graph = {
+          type = "sysmon";
+          stat = "ram_usage";
+          visualization = "graph";
+          show_value = true;
+        };
+        # Not working, doesn't show any running or pinned programs :c
+        # widget.taskbar = {
+        #   pinned = [ "firefox" "luciole" ];
+        #   show_running = true;
+        #   show_active_indicator = true;
+        #   group_by_workspace = true;
+        #   show_all_outputs = false;
+        #   prefer_symbolic_icons = true;
+        # };
+
         bar = {
           order = [ "default" ];
           default = {
             position = "bottom";
             thickness = 35;
             scale = 1.1;
-            start = [ "session" "launcher" "wallpaper" "workspaces" ];
-            center = [ "clock" ];
-            end = [ "media" "tray" "notifications" "clipboard" "network" "bluetooth" "volume" "brightness" "battery" ];
+            widget_spacing = 10;
+            start = [ "session"
+                      "launcher"
+                      "wallpaper"
+                      "workspaces"
+                      # "taskbar" # not working, doesn't show any running or pinned programs :c
+                    ];
+            center = [  ];
+            end = [
+                    # "media"
+                    # "spacer"
+                    # "sysmon"
+                    "cpu-graph"
+                    "spacer"
+                    "gpu-graph"
+                    "spacer"
+                    "ram-graph"
+                    "spacer"
+                    "tray"
+                    "volume"
+                    "brightness"
+                    "battery"
+                    "notifications"
+                    "clipboard"
+                    "bluetooth"
+                    "caffeine"
+                    # "privacy"
+                    # "audio_visualizer"
+                    "clock"
+                  ];
           };
         };
       };
     };
 
+    ##### Umbriel (window manager) #####
     programs.umbriel = {
       enable = true;
       settings = {
         general.autostart = [ "noctalia" ];
         layout.gap = 5;
-        input.keyboard.layout = "de";
+        input = {
+          focus.follows_mouse = "sloppy";
+          # cursor.theme = "phinger-cursors-dark"; #"ComixCursors-Opaque-Red";
+          # cursor.theme = "ComixCursors-Opaque-Red"; #home.pointerCursor.name;
+          keyboard.layout = "de";
+        };
         keybinds = {
+          # Apps
+          "Mod+F1" = "cheatsheet-toggle";
           "Mod+Return" = "spawn kitty";
+          "Mod+E" = "spawn luciole";
           "Mod+Q" = "window-close";
+
+          # Focus
+          "Mod+WheelUp" = "window-focus-left";
+          "Mod+WheelDown" = "window-focus-right";
+
+          # Windows
+          "Mod+F" = "window-toggle-maximize"; # F for focus
+          "Mod+Down" = "window-move-to-workspace-next";
+          "Alt+Left" = "window-move-left";
+          "Alt+Right" = "window-move-right";
+
+          # Workspaces
+          "Mod+Up" = "window-move-to-workspace-previous";
+          "Mod+Ctrl+WheelDown" = "workspace-next";
+          "Mod+Ctrl+WheelUp" = "workspace-previous";
+
+          # System
           "Mod" = "spawn noctalia msg panel-toggle launcher";
+        };
+
+        output."AOC 24G1WG4 0x00007449" = {
+          mode = "1920x1080@99.930";
+          position = [ 0 0 ];
+          scale = 1;
+          focus_at_startup = true;
+        };
+
+        output."Acer Technologies AL1916W L800C0148630" = {
+          mode = "1440x900@60.070";
+          position = [ 1920 300 ];
+          scale = 1;
         };
       };
     };
   };
 }
+
+# HDMI-A-1 "Acer Technologies AL1916W L800C0148630 (HDMI-A-1)"
+# Enabled: yes
+# Power: on
+# Focused: yes
+# Active workspace: ws-1
+# Config name: "Acer Technologies AL1916W L800C0148630"
+# Make: Acer Technologies  Model: AL1916W  Serial: L800C0148630
+# Physical size: 410x260 mm
+# Position: 0,0
+# Transform: normal
+# Scale: 1.000000
+# Usable area: 1440x865+0+0
+# HDR: off
+# Direct scanout: inactive (composited)
+# Modes:
+#   1440x900 @ 60.070 Hz (preferred, current)
+#   1920x1080 @ 59.939 Hz
+#   1400x1050 @ 74.867 Hz
+#   1280x1024 @ 75.025 Hz
+#   1280x1024 @ 60.020 Hz
+#   1440x900 @ 74.984 Hz
+#   1280x960 @ 60.000 Hz
+#   1152x921 @ 76.000 Hz
+#   1280x800 @ 74.934 Hz
+#   1280x800 @ 59.810 Hz
+#   1152x864 @ 75.000 Hz
+#   1280x720 @ 60.000 Hz
+#   1280x720 @ 59.943 Hz
+#   1024x768 @ 75.029 Hz
+#   1024x768 @ 70.069 Hz
+#   1024x768 @ 60.004 Hz
+#   800x600 @ 75.000 Hz
+#   800x600 @ 72.188 Hz
+#   800x600 @ 60.317 Hz
+#   800x600 @ 56.250 Hz
+#   640x480 @ 75.000 Hz
+#   640x480 @ 72.809 Hz
+#   640x480 @ 59.940 Hz
+#   640x480 @ 59.929 Hz
+
+# DP-3 "AOC 24G1WG4 0x00007449 (DP-3)"
+# Enabled: yes
+# Power: on
+# Focused: no
+# Active workspace: ws-2
+# Config name: "AOC 24G1WG4 0x00007449"
+# Make: AOC  Model: 24G1WG4  Serial: 0x00007449
+# Physical size: 520x290 mm
+# Position: 1440,0
+# Transform: normal
+# Scale: 1.000000
+# Usable area: 1920x1045+1440+0
+# Adaptive sync: disabled
+# HDR: off
+# Direct scanout: inactive (composited)
+# Modes:
+#   1920x1080 @ 60.000 Hz (preferred, current)
+#   1920x1080 @ 144.001 Hz
+#   1920x1080 @ 119.879 Hz
+#   1920x1080 @ 119.982 Hz
+#   1920x1080 @ 99.930 Hz
+#   1920x1080 @ 59.939 Hz
+#   1920x1080 @ 50.000 Hz
+#   1680x1050 @ 59.883 Hz
+#   1280x1024 @ 75.025 Hz
+#   1280x1024 @ 60.020 Hz
+#   1280x720 @ 60.000 Hz
+#   1280x720 @ 59.943 Hz
+#   1280x720 @ 50.000 Hz
+#   1024x768 @ 119.989 Hz
+#   1024x768 @ 99.972 Hz
+#   1024x768 @ 75.029 Hz
+#   1024x768 @ 70.069 Hz
+#   1024x768 @ 60.004 Hz
+#   800x600 @ 119.972 Hz
+#   800x600 @ 99.662 Hz
+#   800x600 @ 75.000 Hz
+#   800x600 @ 72.188 Hz
+#   800x600 @ 60.317 Hz
+#   800x600 @ 56.250 Hz
+#   720x576 @ 50.000 Hz
+#   720x480 @ 59.940 Hz
+#   640x480 @ 119.518 Hz
+#   640x480 @ 99.769 Hz
+#   640x480 @ 75.000 Hz
+#   640x480 @ 72.809 Hz
+#   640x480 @ 59.940 Hz
+#   640x480 @ 59.929 Hz
