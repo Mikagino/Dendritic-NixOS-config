@@ -13,6 +13,7 @@
       inputs.noctalia-greeter.nixosModules.default
       inputs.luciole.nixosModules.default
       inputs.umbriel.nixosModules.default
+      inputs.qtengine.nixosModules.default
     ];
 
     # default display manager https://wiki.nixos.org/wiki/SDDM for login
@@ -69,6 +70,17 @@
     #     "org.freedesktop.impl.portal.FileChooser" = [ "luciole" "gtk" ];
     #   };
     # };
+
+    # Automatic theming of Qt apps
+    programs.qtengine = {
+      enable = true;
+      config = {
+        theme.colorScheme = "noctalia"; 
+      };
+    };
+    environment.sessionVariables = rec {
+      QT_QPA_PLATFORMTHEME = "qtengine";
+    };
   };
 
 
