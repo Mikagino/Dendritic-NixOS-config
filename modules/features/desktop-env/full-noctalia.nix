@@ -184,18 +184,21 @@
           stat = "cpu_usage";
           visualization = "graph";
           show_value = true;
+          label_min_width = 25;
         };
         widget.gpu-graph = {
           type = "sysmon";
           stat = "gpu_usage";
           visualization = "graph";
           show_value = true;
+          label_min_width = 25;
         };
         widget.ram-graph = {
           type = "sysmon";
-          stat = "ram_usage";
+          stat = "ram_used";
           visualization = "graph";
           show_value = true;
+          label_min_width = 35;
         };
         # Not working, doesn't show any running or pinned programs :c
         # widget.taskbar = {
