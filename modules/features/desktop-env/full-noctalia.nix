@@ -19,10 +19,6 @@
       inputs.qtengine.nixosModules.default
     ];
 
-    # default display manager https://wiki.nixos.org/wiki/SDDM for login
-    # services.displayManager.sddm.enable = true;
-    # services.displayManager.sddm.wayland.enable = true;
-
     services.displayManager.noctalia-greeter = {
       enable = true;
       settings = {
@@ -40,7 +36,7 @@
       # loupe # Image viewer
       nomacs # Alternative, stronger image viewer
 
-      kdePackages.qt6ct
+      kdePackages.qt6ct # global qt theming 
 
       # catppuccin-cursors.macchiatoMauve # custom cursor
       # nightdiamond-cursors
@@ -49,32 +45,17 @@
 
     programs.noctalia = {
       enable = true;
-      # Enables NetworkManager, Bluetooth, UPower, and a power profile service.
-      recommendedServices.enable = true;
+      recommendedServices.enable = true; # Enables NetworkManager, Bluetooth, UPower, and a power profile service.
     };
-
-    # programs.dconf.enable = true; # Configuration thingey
 
     # Luciole (Noctalia file picker)
     # https://docs.noctalia.dev/luciole/file-picker/#file-picker-on-nixos
     programs.luciole.enable = true;
-    services.gvfs.enable = true;
+    services.gvfs.enable = true; # required for trash and network locations
 
     # Umbriel (Noctalia window manager)
     # https://docs.noctalia.dev/umbriel/
     programs.umbriel.enable = true;
-
-    # xdg.portal = {
-    #   enable = true;
-    #   extraPortals = [
-    #     inputs.luciole.packages.${pkgs.stdenv.hostPlatform.system}.default
-    #     pkgs.xdg-desktop-portal-gtk
-    #   ];
-    #   config.common = {
-    #     default = [ "gtk" ];
-    #     "org.freedesktop.impl.portal.FileChooser" = [ "luciole" "gtk" ];
-    #   };
-    # };
 
     # Automatic theming of Qt apps
     programs.qtengine = {
@@ -117,33 +98,9 @@
     # home.pointerCursor = makeCursor { package = pkgs.comixcursors.Opaque_Black; name = "ComixCursors-Opaque-Black"; };
     # home.pointerCursor = makeCursor { package = pkgs.catppuccin-cursors.mochaMauve; name = "mochaMauve"; };
     # home.pointerCursor = makeCursor { package = pkgs.nightdiamond-cursors; name = "NightDiamond-SapphireBlue"; };
-    
 
     # home.file.".icons/default".source = "${pkgs.vanilla-dmz}/share/icons/Vanilla-DMZ";
-    # home.file.".icons/default".source = "${pkgs.comixcursors}/share/icons/comixcursor"; 
-    
-    # home.pointerCursor.enable = true;
-    # home.pointerCursor =
-    # let
-    #   getFrom = url: hash: name: {
-    #     gtk.enable = true;
-    #     x11.enable = true;
-    #     name = name;
-    #     size = 48;
-    #     package = pkgs.runCommand "moveUp" { } ''
-    #       mkdir -p $out/share/icons
-    #       ln -s ${
-    #         pkgs.fetchzip {
-    #           url = url;
-    #           hash = hash;
-    #         }
-    #       } $out/share/icons/${name}
-    #     '';
-    #   };
-    # in
-    # getFrom "https://github.com/ful1e5/fuchsia-cursor/releases/download/v2.0.0/Fuchsia-Pop.tar.gz"
-    #   "sha256-BvVE9qupMjw7JRqFUj1J0a4ys6kc9fOLBPx2bGaapTk="
-    #   "Fuchsia-Pop";
+    # home.file.".icons/default".source = "${pkgs.comixcursors}/share/icons/comixcursor";
 
     ###### Noctalia (desktop shell & bar) ######
     programs.noctalia = {
@@ -258,9 +215,6 @@
                     ];
             center = [  ];
             end = [
-                    # "media"
-                    # "spacer"
-                    # "sysmon"
                     "group:hardware_monitors"
                     "tray"
                     "volume"
@@ -271,7 +225,6 @@
                     "bluetooth"
                     "caffeine"
                     # "privacy"
-                    # "audio_visualizer"
                     "clock"
                   ];
           };
@@ -279,26 +232,16 @@
       };
     };
 
-    # qt.platformTheme.name = "noctalia";
-    qt.qt6ctSettings = {
-      Appearance = {
-        color_scheme = "noctalia";
-      };
-    };
-
     ##### Umbriel (window manager) #####
     programs.umbriel = {
       enable = true;
       settings = {
-        environment = {
-          QT_QPA_PLATFORMTHEME = "qt6ct";
-        };
         general.autostart = [ "noctalia" ];
         layout.gap = 5;
         input = {
           focus.follows_mouse = "sloppy";
           cursor = {
-            theme = "Bibata-Modern-Classic"; # rouznd
+            theme = "Bibata-Modern-Classic"; # round
             # theme = "phinger-cursors-dark";
             # theme = "ComixCursors-Opaque-Red"; # funny comic
             # theme = "NightDiamond-Red"; # cool animated mmorpg (but kinda meh)
@@ -378,94 +321,20 @@
         };
       };
     };
+
+    ##### automatic QT theming #####
+    qt.qt6ctSettings = {
+      Appearance = {
+        color_scheme = "noctalia";
+      };
+    };
+
+    programs.umbriel = { # moved out of umbriel config above to make more understandable
+      settings = {
+        environment = {
+          QT_QPA_PLATFORMTHEME = "qt6ct";
+        };
+      };
+    };
   };
 }
-
-# HDMI-A-1 "Acer Technologies AL1916W L800C0148630 (HDMI-A-1)"
-# Enabled: yes
-# Power: on
-# Focused: yes
-# Active workspace: ws-1
-# Config name: "Acer Technologies AL1916W L800C0148630"
-# Make: Acer Technologies  Model: AL1916W  Serial: L800C0148630
-# Physical size: 410x260 mm
-# Position: 0,0
-# Transform: normal
-# Scale: 1.000000
-# Usable area: 1440x865+0+0
-# HDR: off
-# Direct scanout: inactive (composited)
-# Modes:
-#   1440x900 @ 60.070 Hz (preferred, current)
-#   1920x1080 @ 59.939 Hz
-#   1400x1050 @ 74.867 Hz
-#   1280x1024 @ 75.025 Hz
-#   1280x1024 @ 60.020 Hz
-#   1440x900 @ 74.984 Hz
-#   1280x960 @ 60.000 Hz
-#   1152x921 @ 76.000 Hz
-#   1280x800 @ 74.934 Hz
-#   1280x800 @ 59.810 Hz
-#   1152x864 @ 75.000 Hz
-#   1280x720 @ 60.000 Hz
-#   1280x720 @ 59.943 Hz
-#   1024x768 @ 75.029 Hz
-#   1024x768 @ 70.069 Hz
-#   1024x768 @ 60.004 Hz
-#   800x600 @ 75.000 Hz
-#   800x600 @ 72.188 Hz
-#   800x600 @ 60.317 Hz
-#   800x600 @ 56.250 Hz
-#   640x480 @ 75.000 Hz
-#   640x480 @ 72.809 Hz
-#   640x480 @ 59.940 Hz
-#   640x480 @ 59.929 Hz
-
-# DP-3 "AOC 24G1WG4 0x00007449 (DP-3)"
-# Enabled: yes
-# Power: on
-# Focused: no
-# Active workspace: ws-2
-# Config name: "AOC 24G1WG4 0x00007449"
-# Make: AOC  Model: 24G1WG4  Serial: 0x00007449
-# Physical size: 520x290 mm
-# Position: 1440,0
-# Transform: normal
-# Scale: 1.000000
-# Usable area: 1920x1045+1440+0
-# Adaptive sync: disabled
-# HDR: off
-# Direct scanout: inactive (composited)
-# Modes:
-#   1920x1080 @ 60.000 Hz (preferred, current)
-#   1920x1080 @ 144.001 Hz
-#   1920x1080 @ 119.879 Hz
-#   1920x1080 @ 119.982 Hz
-#   1920x1080 @ 99.930 Hz
-#   1920x1080 @ 59.939 Hz
-#   1920x1080 @ 50.000 Hz
-#   1680x1050 @ 59.883 Hz
-#   1280x1024 @ 75.025 Hz
-#   1280x1024 @ 60.020 Hz
-#   1280x720 @ 60.000 Hz
-#   1280x720 @ 59.943 Hz
-#   1280x720 @ 50.000 Hz
-#   1024x768 @ 119.989 Hz
-#   1024x768 @ 99.972 Hz
-#   1024x768 @ 75.029 Hz
-#   1024x768 @ 70.069 Hz
-#   1024x768 @ 60.004 Hz
-#   800x600 @ 119.972 Hz
-#   800x600 @ 99.662 Hz
-#   800x600 @ 75.000 Hz
-#   800x600 @ 72.188 Hz
-#   800x600 @ 60.317 Hz
-#   800x600 @ 56.250 Hz
-#   720x576 @ 50.000 Hz
-#   720x480 @ 59.940 Hz
-#   640x480 @ 119.518 Hz
-#   640x480 @ 99.769 Hz
-#   640x480 @ 75.000 Hz
-#   640x480 @ 72.809 Hz
-#   640x480 @ 59.940 Hz
-#   640x480 @ 59.929 Hz
