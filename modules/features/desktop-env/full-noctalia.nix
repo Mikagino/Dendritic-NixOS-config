@@ -144,8 +144,33 @@
         theme = {
           mode = "dark";
           sync_color_scheme = true;
+          source = "wallpaper";
+          wallpaper_scheme = "m3-content";
           # source = "builtin";
-          # builtin = "Catppuccin";
+          # builtin = "Dracula";
+          templates = {
+            enable_community_templates = true;
+            community_ids = [
+                              # "blender" 
+                              "btop"
+                              "pywalfox"
+                              "telegram"
+                              "gimp"
+                              "lazygit"
+                              "libreoffice"
+                              "obsidian"
+                              "vscode"
+                              "steam"
+                              "fastfetch"
+                              "obs"
+                              "thunderbird"
+                              "fcitx5"
+                              "umbriel"
+                              "gtk3"
+                              "gtk4"
+                              "qt"
+                              ];
+          };
         };
 
         # dock = { 
@@ -247,7 +272,7 @@
           "Mod+F1" = "cheatsheet-toggle";
           "Mod+Return" = "spawn kitty";
           "Mod+E" = "spawn luciole";
-          "Mod+Q" = "window-close";
+          "Ctrl+Q" = "window-close";
 
           # Focus
           "Mod+WheelUp" = "window-focus-left";
