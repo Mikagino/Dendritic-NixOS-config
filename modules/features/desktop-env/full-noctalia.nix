@@ -7,6 +7,9 @@
   callPackage,
 	...
 }: {
+  ########################
+  ##### NixOS module #####
+  ########################
   flake.nixosModules.full-noctalia = { config, pkgs, lib, ... }: {
     imports = [
       inputs.noctalia.nixosModules.default
@@ -82,7 +85,9 @@
     };
   };
 
-
+  #######################
+  ##### Home module #####
+  #######################
   flake.homeModules.full-noctalia = { pkgs, ... }:
   let
     # makeCursor = { package, name, ... }: {
