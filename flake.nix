@@ -69,6 +69,12 @@
     luciole.url = "github:noctalia-dev/luciole"; # File manager
 
     umbriel.url = "github:noctalia-dev/umbriel"; # Window manager
+
+    # Qt theming
+    qtengine = {
+      url = "github:kossLAN/qtengine";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   # nixConfig = {

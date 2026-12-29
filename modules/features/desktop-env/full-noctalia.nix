@@ -37,6 +37,8 @@
       # loupe # Image viewer
       nomacs # Alternative, stronger image viewer
 
+      kdePackages.qt6ct
+
       # catppuccin-cursors.macchiatoMauve # custom cursor
       # nightdiamond-cursors
       # breeze-hacked-cursor-theme
@@ -77,9 +79,6 @@
       config = {
         theme.colorScheme = "noctalia"; 
       };
-    };
-    environment.sessionVariables = rec {
-      QT_QPA_PLATFORMTHEME = "qtengine";
     };
   };
 
@@ -275,10 +274,20 @@
       };
     };
 
+    # qt.platformTheme.name = "noctalia";
+    qt.qt6ctSettings = {
+      Appearance = {
+        color_scheme = "noctalia";
+      };
+    };
+
     ##### Umbriel (window manager) #####
     programs.umbriel = {
       enable = true;
       settings = {
+        environment = {
+          QT_QPA_PLATFORMTHEME = "qt6ct";
+        };
         general.autostart = [ "noctalia" ];
         layout.gap = 5;
         input = {
