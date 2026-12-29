@@ -43,6 +43,10 @@
 
       # wl-clipboard # Copy/Paste
       # mako # Notification utility
+
+      # catppuccin-cursors.macchiatoMauve # custom cursor
+      # nightdiamond-cursors
+      # breeze-hacked-cursor-theme
     ];
 
     programs.noctalia = {
@@ -78,13 +82,13 @@
 
   flake.homeModules.full-noctalia = { pkgs, ... }:
   let
-    makeCursor = { package, name, ... }: {
-        enable = true;
-        name = name;
-        package = package;
-        size = 42;
-        gtk.enable = true;
-    };
+    # makeCursor = { package, name, ... }: {
+    #   enable = true;
+    #   name = name;
+    #   package = package;
+    #   size = 24;
+    #   gtk.enable = true;
+    # };
   in
   {
     imports = [
@@ -92,16 +96,19 @@
     ];
 
     ##### Custom cursor #####
-    # home.packages = with pkgs; [
-    # #   comixcursors.Opaque_Red
-    # #   phinger-cursors
-    #   catppuccin-cursors.macchiatoMauve
-    # ];
+    home.packages = with pkgs; [
+      # comixcursors.Opaque_Red
+      # phinger-cursors
+      # catppuccin-cursors.macchiatoMauve
+      pkgs.bibata-cursors
+    ];
 
+    # home.pointerCursor = makeCursor { package = pkgs.bibata-cursors; name = "Bibata-Modern-Classic"; };
     # home.pointerCursor = makeCursor { package = pkgs.comixcursors.Opaque_Red; name = "ComixCursors-Opaque-Red"; };
     # home.pointerCursor = makeCursor { package = pkgs.phinger-cursors; name = "phinger-cursors-dark"; };
     # home.pointerCursor = makeCursor { package = pkgs.comixcursors.Opaque_Black; name = "ComixCursors-Opaque-Black"; };
-    home.pointerCursor = makeCursor { package = pkgs.catppuccin-cursors.macchiatoMauve; name = "macchiatoMauve"; };
+    # home.pointerCursor = makeCursor { package = pkgs.catppuccin-cursors.mochaMauve; name = "mochaMauve"; };
+    # home.pointerCursor = makeCursor { package = pkgs.nightdiamond-cursors; name = "NightDiamond-SapphireBlue"; };
     
 
     # home.file.".icons/default".source = "${pkgs.vanilla-dmz}/share/icons/Vanilla-DMZ";
@@ -179,7 +186,7 @@
           order = [ "default" ];
           default = {
             position = "bottom";
-            thickness = 35;
+            thickness = 40;
             scale = 1.1;
             widget_spacing = 10;
             start = [ "session"
@@ -224,8 +231,15 @@
         layout.gap = 5;
         input = {
           focus.follows_mouse = "sloppy";
-          # cursor.theme = "phinger-cursors-dark"; #"ComixCursors-Opaque-Red";
-          # cursor.theme = "ComixCursors-Opaque-Red"; #home.pointerCursor.name;
+          cursor = {
+            theme = "Bibata-Modern-Classic"; # rouznd
+            # theme = "phinger-cursors-dark";
+            # theme = "ComixCursors-Opaque-Red"; # funny comic
+            # theme = "NightDiamond-Red"; # cool animated mmorpg (but kinda meh)
+            # theme = "Breeze_Hacked"; # not working...
+            # theme = "catppuccin-macchiato-mauve-cursors"; # sleek purple
+            size = 24;
+          };
           keyboard.layout = "de";
         };
         keybinds = {
