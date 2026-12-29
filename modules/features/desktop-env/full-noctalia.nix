@@ -31,18 +31,10 @@
     };
 
     environment.systemPackages = with pkgs; [
-      # fuzzel # Application launcher
       kitty # Terminal emulator
-      # awww # Wallpaper daemon
       inputs.noctalia.packages.${pkgs.stdenv.hostPlatform.system}.default # noctalia
-      
-       # Screen sharing
-      # xdg-desktop-portal-wlr
-      # pipewire
-      # rofi # picker
-
-      # wl-clipboard # Copy/Paste
-      # mako # Notification utility
+      # loupe # Image viewer
+      nomacs # Alternative, stronger image viewer
 
       # catppuccin-cursors.macchiatoMauve # custom cursor
       # nightdiamond-cursors
@@ -209,6 +201,14 @@
         #   show_all_outputs = false;
         #   prefer_symbolic_icons = true;
         # };
+        widget.session = {
+          custom_image = "/run/current-system/sw/share/icons/hicolor/scalable/apps/nix-snowflake-white.svg";
+          custom_image_colorize = true;
+          scale = 1.5;
+        };
+        widget.launcher = {
+          # custom_label = "—————";
+        };
 
         bar = {
           order = [ "default" ];
@@ -217,7 +217,24 @@
             thickness = 40;
             scale = 1.1;
             widget_spacing = 10;
-            start = [ "session"
+            radius = 50;
+
+            capsule_group = [
+              {
+                id = "hardware_monitors";
+                members = [
+                      "cpu-graph"
+                      "spacer"
+                      "gpu-graph"
+                      "spacer"
+                      "ram-graph"
+                    ];
+              }
+            ];
+
+            start = [
+                      "session"
+                      "spacer"
                       "launcher"
                       "wallpaper"
                       "workspaces"
@@ -228,12 +245,7 @@
                     # "media"
                     # "spacer"
                     # "sysmon"
-                    "cpu-graph"
-                    "spacer"
-                    "gpu-graph"
-                    "spacer"
-                    "ram-graph"
-                    "spacer"
+                    "group:hardware_monitors"
                     "tray"
                     "volume"
                     "brightness"
@@ -276,6 +288,8 @@
           "Mod+Return" = "spawn kitty";
           "Mod+E" = "spawn luciole";
           "Ctrl+Q" = "window-close";
+          "Mod+Shift+S" = "screenshot-region";
+          "Ctrl+Shift+A" = "spawn noctalia msg screenshot-annotate";
 
           # Focus
           "Mod+WheelUp" = "window-focus-left";
@@ -294,6 +308,34 @@
 
           # System
           "Mod" = "spawn noctalia msg panel-toggle launcher";
+
+          # Media keys
+          "XF86AudioRaiseVolume" = {
+            action = "spawn noctalia msg volume-up";
+            allow_when_locked = true;
+          };
+          "XF86AudioLowerVolume" = {
+            action = "spawn noctalia msg volume-down";
+            allow_when_locked = true;
+          };
+          "XF86AudioMute" = {
+            action = "spawn noctalia msg volume-mute";
+            allow_when_locked = true;
+            repeat = false;
+          };
+          "XF86AudioPlay" = { 
+            action = "spawn noctalia msg media toggle";
+           allow_when_locked = true;
+            repeat = false;
+          };
+          "XF86AudioNext" = { 
+            action = "spawn noctalia msg media next";
+            allow_when_locked = true;
+          };
+          "XF86AudioPrev" = {
+            action = "spawn noctalia msg media previous";
+            allow_when_locked = true;
+          };
         };
 
         output."AOC 24G1WG4 0x00007449" = {
