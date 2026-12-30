@@ -36,6 +36,7 @@
 			kitty
 			messengers
 			mika
+			obs
 			office
       nix-config
 			print3d
