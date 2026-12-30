@@ -493,6 +493,22 @@
         "type": "github"
       }
     },
+    "pomodoro-heatmap": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1794408669,
+        "narHash": "sha256-9ND8WXHIufK1J1XHPuxvTbuAC69D/YHxWQazpvqARWY=",
+        "owner": "Adam-Gassem",
+        "repo": "pomodoro-heatmap",
+        "rev": "c657382b8d3db6f6695d191f8fb1aa2c130363d7",
+        "type": "github"
+      },
+      "original": {
+        "owner": "Adam-Gassem",
+        "repo": "pomodoro-heatmap",
+        "type": "github"
+      }
+    },
     "qtengine": {
       "inputs": {
         "nixpkgs": [
@@ -526,6 +542,7 @@
         "nixpkgs-unstable": "nixpkgs-unstable",
         "noctalia": "noctalia",
         "noctalia-greeter": "noctalia-greeter",
+        "pomodoro-heatmap": "pomodoro-heatmap",
         "qtengine": "qtengine",
         "sops-nix": "sops-nix",
         "stylix": "stylix",

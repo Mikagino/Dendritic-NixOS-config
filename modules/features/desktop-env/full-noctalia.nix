@@ -35,7 +35,9 @@
       # loupe # Image viewer
       nomacs # Alternative, stronger image viewer
 
-      kdePackages.qt6ct # global qt theming 
+      kdePackages.qt6ct # global qt theming
+
+      imagemagick # for the thumbnail setter script
 
       # catppuccin-cursors.macchiatoMauve # custom cursor
       # nightdiamond-cursors
@@ -90,6 +92,8 @@
       # phinger-cursors
       # catppuccin-cursors.macchiatoMauve
       pkgs.bibata-cursors
+
+      pipewire # for pomodoro-heatmap
     ]) ++ (with self.packages.${pkgs.system}; [
       community-umbriel-shaders_animation_blood-in
       community-umbriel-shaders_animation_blood-out
@@ -119,9 +123,27 @@
     # home.file.".icons/default".source = "${pkgs.comixcursors}/share/icons/comixcursor";
 
     ###### Noctalia (desktop shell & bar) ######
+
+    xdg.dataFile."noctalia/plugins/pomodoro-heatmap".source = inputs.pomodoro-heatmap;
+
     programs.noctalia = {
       enable = true;
       settings = {
+        plugins = {
+          # source = [
+          #   {
+          #     name = "pomodoro-heatmap";
+          #     kind = "git";
+          #     location = "https://github.com/Adam-Gassem/pomodoro-heatmap";
+          #     enabled = true;
+          #   }
+          # ];
+          auto_update = "all";
+          enabled = [
+            "adam-gassem/pomodoro-heatmap"
+          ];
+        };
+
         theme = {
           mode = "dark";
           sync_color_scheme = true;
@@ -132,8 +154,8 @@
           templates = {
             enable_community_templates = true;
             community_ids = [
-                              # "blender" 
-                              "btop"
+                              # "blender"
+                              # "btop"
                               "pywalfox"
                               "telegram"
                               "gimp"
@@ -195,9 +217,11 @@
           custom_image_colorize = true;
           scale = 1.5;
         };
-        widget.launcher = {
-          # custom_label = "—————";
-        };
+        # widget.launcher = {
+        #   # custom_label = "—————";
+        # };
+
+        widget.pomodoro-heatmap.type = "adam-gassem/pomodoro-heatmap:widget";
 
         bar = {
           order = [ "default" ];
@@ -227,10 +251,11 @@
                       "launcher"
                       "wallpaper"
                       "workspaces"
-                      # "taskbar" # not working, doesn't show any running or pinned programs :c
+                      "taskbar" # not working, doesn't show any running or pinned programs :c
                     ];
             center = [  ];
             end = [
+                    "adam-gassem/pomodoro-heatmap:widget"
                     "group:hardware_monitors"
                     "tray"
                     "volume"

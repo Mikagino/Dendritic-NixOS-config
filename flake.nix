@@ -70,6 +70,12 @@
 
     umbriel.url = "github:noctalia-dev/umbriel"; # Window manager
 
+    # Noctalia pomodoro timer plugin
+    pomodoro-heatmap = {
+      url = "github:Adam-Gassem/pomodoro-heatmap";
+      flake = false;
+    };
+
     # Qt theming
     qtengine = {
       url = "github:kossLAN/qtengine";
