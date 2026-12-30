@@ -38,10 +38,6 @@
       nomacs # Alternative, stronger image viewer
 
       imagemagick # for the thumbnail setter script
-
-      # catppuccin-cursors.macchiatoMauve # custom cursor
-      # nightdiamond-cursors
-      # breeze-hacked-cursor-theme
     ];
 
     programs.noctalia = {

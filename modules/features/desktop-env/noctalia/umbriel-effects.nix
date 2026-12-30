@@ -3,13 +3,6 @@
 	inputs,
 	...
 }: {
-	flake.nixosModules.umbriel-effects = { pkgs, ... }: {
-    environment.systemPackages = with pkgs; [
-      # Insert package/s
-		];
-  };
-
-
 	flake.homeModules.umbriel-effects = {pkgs, ... }: 
   let
     effectsDirectory = "$HOME/.nix-profile/share/umbriel/effects";
@@ -18,6 +11,8 @@
       # comixcursors.Opaque_Red
       # phinger-cursors
       # catppuccin-cursors.macchiatoMauve
+      # nightdiamond-cursors
+      # breeze-hacked-cursor-theme
       pkgs.bibata-cursors
 
       pipewire # for pomodoro-heatmap
