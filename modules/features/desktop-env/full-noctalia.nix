@@ -29,7 +29,7 @@
       };
     };
 
-    environment.systemPackages = (with pkgs; [
+    environment.systemPackages = with pkgs; [
       kitty # Terminal emulator
       inputs.noctalia.packages.${pkgs.stdenv.hostPlatform.system}.default # noctalia
       # loupe # Image viewer
@@ -40,10 +40,7 @@
       # catppuccin-cursors.macchiatoMauve # custom cursor
       # nightdiamond-cursors
       # breeze-hacked-cursor-theme
-    ]) ++ (with self.packages.${pkgs.system}; [
-      community-umbriel-shaders_animation_blood-in
-      community-umbriel-shaders_animation_blood-out
-    ]);
+    ];
 
     programs.noctalia = {
       enable = true;
@@ -80,6 +77,7 @@
     #   size = 24;
     #   gtk.enable = true;
     # };
+    effectsDirectory = "/run/current-system/sw/share/umbriel/effects";
   in
   {
     imports = [
@@ -87,12 +85,16 @@
     ];
 
     ##### Custom cursor #####
-    home.packages = with pkgs; [
+    home.packages = (with pkgs; [
       # comixcursors.Opaque_Red
       # phinger-cursors
       # catppuccin-cursors.macchiatoMauve
       pkgs.bibata-cursors
-    ];
+    ]) ++ (with self.packages.${pkgs.system}; [
+      community-umbriel-shaders_animation_blood-in
+      community-umbriel-shaders_animation_blood-out
+      community-umbriel-shaders_animation_workspace-noctalia-wave
+    ]);
 
     # home.pointerCursor = makeCursor { package = pkgs.bibata-cursors; name = "Bibata-Modern-Classic"; };
     # home.pointerCursor = makeCursor { package = pkgs.comixcursors.Opaque_Red; name = "ComixCursors-Opaque-Red"; };
@@ -320,6 +322,27 @@
           mode = "1440x900@60.070";
           position = [ 1920 300 ];
           scale = 1;
+        };
+
+        ### Effects ###
+        include = {
+          files = [
+            "${effectsDirectory}/animation/blood-in/effect.toml"
+            "${effectsDirectory}/animation/blood-out/effect.toml"
+            "$HOME/.nix-profile/share/umbriel/effects/animation/workspace-noctalia-wave/effect.toml"
+          ];
+        };
+
+        animation = {
+          duration_ms = 500;
+          windows_in.effect = "blood-drip-in";
+          windows_out.effect = "blood-drain-out";
+          workspaces = {
+            duration_ms = 500;
+            style = "reveal";
+            curve = "easeout";
+            effect = "workspace-noctalia-wave";
+          };
         };
       };
     };

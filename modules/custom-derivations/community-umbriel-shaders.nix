@@ -16,11 +16,13 @@ let
 }:
 
 let
-  # Hierarchy: fetchArgs.${kind}.${name}
+  # Hierarchy: fetchArgs.${kind}.${name}.{$hash}
+  # use lib.fakeHash when pulling the first time
   fetchArgs = {
     "animation" = {
         "blood-in" = "sha256-hxeHWGzfTxwDs60F1AuNV8B3hbDuvofdsyA9gOAI4b0=";
         "blood-out" = "sha256-cpfno8sSO4++Y33hJuW8LyrlJsaR87I0d4XZIhUmPi4=";
+        "workspace-noctalia-wave" = "sha256-/mCeUGfmIaGZvIdzi4qgf5664joSClU0KMsV8g2/Hi0=";
     };
     "backdrop" = [];
     "border" = [];
@@ -73,9 +75,7 @@ in stdenv.mkDerivation rec {
   # Skipped (doCheck == false)
 
   # 6. Install Phase:
-  # - coping files in archive to $out/bin and renaming binary to ${name}
-  # - adding desktop-file to $out/share/applications
-  # - adding icon for desktop file
+  # - copy all files to share
   installPhase = ''
     mkdir -v -p $out/share/umbriel/effects/${kind}/${effect}
     cp -r -v -t $out/share/umbriel/effects/${kind}/${effect} $src/*
@@ -114,5 +114,6 @@ in {
   perSystem = { pkgs, system, ... }: {
     packages.community-umbriel-shaders_animation_blood-in = pkgs.callPackage package { kind = "animation"; effect = "blood-in"; };
     packages.community-umbriel-shaders_animation_blood-out = pkgs.callPackage package { kind = "animation"; effect = "blood-out"; };
+    packages.community-umbriel-shaders_animation_workspace-noctalia-wave = pkgs.callPackage package { kind = "animation"; effect = "workspace-noctalia-wave"; };
   };
 }
