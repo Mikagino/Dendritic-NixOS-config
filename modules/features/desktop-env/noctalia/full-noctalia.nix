@@ -16,7 +16,9 @@
       inputs.luciole.nixosModules.default
       inputs.qtengine.nixosModules.default
 
+      # noctalia setup submodules
       self.nixosModules.umbriel-wm
+      self.nixosModules.qt-theming
     ];
 
     services.displayManager.noctalia-greeter = {
@@ -36,8 +38,6 @@
       # loupe # Image viewer
       nomacs # Alternative, stronger image viewer
 
-      kdePackages.qt6ct # global qt theming
-
       imagemagick # for the thumbnail setter script
 
       # catppuccin-cursors.macchiatoMauve # custom cursor
@@ -54,14 +54,6 @@
     # https://docs.noctalia.dev/luciole/file-picker/#file-picker-on-nixos
     programs.luciole.enable = true;
     services.gvfs.enable = true; # required for trash and network locations
-
-    # Automatic theming of Qt apps
-    programs.qtengine = {
-      enable = true;
-      config = {
-        theme.colorScheme = "noctalia"; 
-      };
-    };
   };
 
   #######################
@@ -81,10 +73,11 @@
     imports = [
       inputs.umbriel.homeModules.default
 
-      # noctalia setup submodules      
+      # noctalia setup submodules
       self.homeModules.noctalia-plugins
       self.homeModules.noctalia-bar
       self.homeModules.umbriel-wm
+      self.homeModules.qt-theming
     ];
 
     ##### Custom cursor #####
@@ -157,21 +150,6 @@
                               "qt"
                               ];
           };
-        };
-      };
-    };
-
-    ##### automatic QT theming #####
-    qt.qt6ctSettings = {
-      Appearance = {
-        color_scheme = "noctalia";
-      };
-    };
-
-    programs.umbriel = { # moved out of umbriel config above to make more understandable
-      settings = {
-        environment = {
-          QT_QPA_PLATFORMTHEME = "qt6ct";
         };
       };
     };
