@@ -46,6 +46,18 @@
 
     programs.umbriel = {
       settings = {
+        layout.gap = 5;
+
+        input.cursor = {
+          theme = "Bibata-Modern-Classic"; # round
+          # theme = "phinger-cursors-dark";
+          # theme = "ComixCursors-Opaque-Red"; # funny comic
+          # theme = "NightDiamond-Red"; # cool animated mmorpg (but kinda meh)
+          # theme = "Breeze_Hacked"; # not working...
+          # theme = "catppuccin-macchiato-mauve-cursors"; # sleek purple
+          size = 24;
+        };
+
         include = {
           files = [
             "${effectsDirectory}/animation/blood-in/effect.toml"
