@@ -54,17 +54,7 @@
   #######################
   ##### Home module #####
   #######################
-  flake.homeModules.noctalia = { pkgs, ... }:
-  let
-    # makeCursor = { package, name, ... }: {
-    #   enable = true;
-    #   name = name;
-    #   package = package;
-    #   size = 24;
-    #   gtk.enable = true;
-    # };
-  in
-  {
+  flake.homeModules.noctalia = { pkgs, ... }: {
     imports = [
       # submodules
       self.homeModules.noctalia-plugins

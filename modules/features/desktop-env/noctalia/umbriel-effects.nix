@@ -6,6 +6,13 @@
 	flake.homeModules.umbriel-effects = {pkgs, ... }: 
   let
     effectsDirectory = "$HOME/.nix-profile/share/umbriel/effects";
+    # makeCursor = { package, name, ... }: {
+    #   enable = true;
+    #   name = name;
+    #   package = package;
+    #   size = 24;
+    #   gtk.enable = true;
+    # };
   in {
     home.packages = (with pkgs; [
       # comixcursors.Opaque_Red
