@@ -1,0 +1,93 @@
+{
+  self,
+	inputs,
+	...
+}: {
+	flake.nixosModules.umbriel-effects = { pkgs, ... }: {
+    environment.systemPackages = with pkgs; [
+      # Insert package/s
+		];
+  };
+
+
+	flake.homeModules.umbriel-effects = {pkgs, ... }: 
+  let
+    effectsDirectory = "$HOME/.nix-profile/share/umbriel/effects";
+  in {
+    home.packages = (with pkgs; [
+      # comixcursors.Opaque_Red
+      # phinger-cursors
+      # catppuccin-cursors.macchiatoMauve
+      pkgs.bibata-cursors
+
+      pipewire # for pomodoro-heatmap
+    ]) ++ (with self.packages.${pkgs.system}; [
+      community-umbriel-shaders_animation_blood-in
+      community-umbriel-shaders_animation_blood-out
+      community-umbriel-shaders_animation_workspace-noctalia-wave
+      community-umbriel-shaders_animation_fractal-iris
+      community-umbriel-shaders_animation_glitch
+      community-umbriel-shaders_animation_magic
+      community-umbriel-shaders_animation_ink-drain
+      community-umbriel-shaders_animation_signal-break
+
+      community-umbriel-shaders_cursor_train-tracks
+      community-umbriel-shaders_cursor_fairy-tail
+      community-umbriel-shaders_cursor_crimson-thread
+      community-umbriel-shaders_cursor_frayed-veil
+
+      community-umbriel-shaders_window_parchment-dark
+    ]);
+
+    # home.pointerCursor = makeCursor { package = pkgs.bibata-cursors; name = "Bibata-Modern-Classic"; };
+    # home.pointerCursor = makeCursor { package = pkgs.comixcursors.Opaque_Red; name = "ComixCursors-Opaque-Red"; };
+    # home.pointerCursor = makeCursor { package = pkgs.phinger-cursors; name = "phinger-cursors-dark"; };
+    # home.pointerCursor = makeCursor { package = pkgs.comixcursors.Opaque_Black; name = "ComixCursors-Opaque-Black"; };
+    # home.pointerCursor = makeCursor { package = pkgs.catppuccin-cursors.mochaMauve; name = "mochaMauve"; };
+    # home.pointerCursor = makeCursor { package = pkgs.nightdiamond-cursors; name = "NightDiamond-SapphireBlue"; };
+
+    # home.file.".icons/default".source = "${pkgs.vanilla-dmz}/share/icons/Vanilla-DMZ";
+    # home.file.".icons/default".source = "${pkgs.comixcursors}/share/icons/comixcursor";
+
+    programs.umbriel = {
+      settings = {
+        include = {
+          files = [
+            "${effectsDirectory}/animation/blood-in/effect.toml"
+            "${effectsDirectory}/animation/blood-out/effect.toml"
+            "${effectsDirectory}/animation/workspace-noctalia-wave/effect.toml"
+            "${effectsDirectory}/animation/fractal-iris/effect.toml"
+            "${effectsDirectory}/animation/glitch/effect.toml"
+            "${effectsDirectory}/animation/magic/effect.toml"
+            "${effectsDirectory}/animation/ink-drain/effect.toml"
+            "${effectsDirectory}/animation/signal-break/effect.toml"
+
+            "${effectsDirectory}/window/parchment-dark/effect.toml"
+
+            "${effectsDirectory}/cursor/train-tracks/effect.toml"
+            "${effectsDirectory}/cursor/fairy-tail/effect.toml"
+            "${effectsDirectory}/cursor/crimson-thread/effect.toml"
+            "${effectsDirectory}/cursor/crimson-thread/effect.toml"
+            "${effectsDirectory}/cursor/frayed-veil/effect.toml"
+          ];
+        };
+
+        effects = {
+          # cursor = "frayed-veil";
+          # window = "window.parchment-dark";
+        };
+
+        animation = {
+          windows_in.effect = "magic";
+          windows_out.effect = "magic";
+          workspaces = {
+            duration_ms = 500;
+            style = "reveal";
+            curve = "easeout";
+            effect = "workspace-noctalia-wave";
+          };
+        };
+      };
+    };
+	};
+}

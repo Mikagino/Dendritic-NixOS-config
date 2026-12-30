@@ -16,7 +16,7 @@
       inputs.luciole.nixosModules.default
       inputs.qtengine.nixosModules.default
 
-      # noctalia setup submodules
+      # submodules
       self.nixosModules.umbriel-wm
       self.nixosModules.qt-theming
     ];
@@ -71,50 +71,12 @@
   in
   {
     imports = [
-      inputs.umbriel.homeModules.default
-
-      # noctalia setup submodules
+      # submodules
       self.homeModules.noctalia-plugins
       self.homeModules.noctalia-bar
       self.homeModules.umbriel-wm
       self.homeModules.qt-theming
     ];
-
-    ##### Custom cursor #####
-    home.packages = (with pkgs; [
-      # comixcursors.Opaque_Red
-      # phinger-cursors
-      # catppuccin-cursors.macchiatoMauve
-      pkgs.bibata-cursors
-
-      pipewire # for pomodoro-heatmap
-    ]) ++ (with self.packages.${pkgs.system}; [
-      community-umbriel-shaders_animation_blood-in
-      community-umbriel-shaders_animation_blood-out
-      community-umbriel-shaders_animation_workspace-noctalia-wave
-      community-umbriel-shaders_animation_fractal-iris
-      community-umbriel-shaders_animation_glitch
-      community-umbriel-shaders_animation_magic
-      community-umbriel-shaders_animation_ink-drain
-      community-umbriel-shaders_animation_signal-break
-
-      community-umbriel-shaders_cursor_train-tracks
-      community-umbriel-shaders_cursor_fairy-tail
-      community-umbriel-shaders_cursor_crimson-thread
-      community-umbriel-shaders_cursor_frayed-veil
-
-      community-umbriel-shaders_window_parchment-dark
-    ]);
-
-    # home.pointerCursor = makeCursor { package = pkgs.bibata-cursors; name = "Bibata-Modern-Classic"; };
-    # home.pointerCursor = makeCursor { package = pkgs.comixcursors.Opaque_Red; name = "ComixCursors-Opaque-Red"; };
-    # home.pointerCursor = makeCursor { package = pkgs.phinger-cursors; name = "phinger-cursors-dark"; };
-    # home.pointerCursor = makeCursor { package = pkgs.comixcursors.Opaque_Black; name = "ComixCursors-Opaque-Black"; };
-    # home.pointerCursor = makeCursor { package = pkgs.catppuccin-cursors.mochaMauve; name = "mochaMauve"; };
-    # home.pointerCursor = makeCursor { package = pkgs.nightdiamond-cursors; name = "NightDiamond-SapphireBlue"; };
-
-    # home.file.".icons/default".source = "${pkgs.vanilla-dmz}/share/icons/Vanilla-DMZ";
-    # home.file.".icons/default".source = "${pkgs.comixcursors}/share/icons/comixcursor";
 
     ###### Noctalia (desktop shell & bar) ######
     programs.noctalia = {

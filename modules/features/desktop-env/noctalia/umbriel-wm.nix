@@ -1,4 +1,7 @@
+# Umbriel (Noctalia window manager)
+# https://docs.noctalia.dev/umbriel/
 {
+  self,
 	inputs,
 	...
 }: {
@@ -6,16 +9,16 @@
     imports = [
       inputs.umbriel.nixosModules.default
     ];
-
-    # Umbriel (Noctalia window manager)
-    # https://docs.noctalia.dev/umbriel/
     programs.umbriel.enable = true;
   };
 
-	flake.homeModules.umbriel-wm = {pkgs, ... }:
-  let
-    effectsDirectory = "$HOME/.nix-profile/share/umbriel/effects";
-  in {
+	flake.homeModules.umbriel-wm = {pkgs, ... }: {
+    imports = [
+      inputs.umbriel.homeModules.default
+
+      # submodules
+      self.homeModules.umbriel-effects
+    ];
 		programs.umbriel = {
       enable = true;
       settings = {
@@ -101,44 +104,6 @@
           mode = "1440x900@60.070";
           position = [ 1920 300 ];
           scale = 1;
-        };
-
-        ### Effects ###
-        include = {
-          files = [
-            "${effectsDirectory}/animation/blood-in/effect.toml"
-            "${effectsDirectory}/animation/blood-out/effect.toml"
-            "${effectsDirectory}/animation/workspace-noctalia-wave/effect.toml"
-            "${effectsDirectory}/animation/fractal-iris/effect.toml"
-            "${effectsDirectory}/animation/glitch/effect.toml"
-            "${effectsDirectory}/animation/magic/effect.toml"
-            "${effectsDirectory}/animation/ink-drain/effect.toml"
-            "${effectsDirectory}/animation/signal-break/effect.toml"
-
-            "${effectsDirectory}/window/parchment-dark/effect.toml"
-
-            "${effectsDirectory}/cursor/train-tracks/effect.toml"
-            "${effectsDirectory}/cursor/fairy-tail/effect.toml"
-            "${effectsDirectory}/cursor/crimson-thread/effect.toml"
-            "${effectsDirectory}/cursor/crimson-thread/effect.toml"
-            "${effectsDirectory}/cursor/frayed-veil/effect.toml"
-          ];
-        };
-
-        effects = {
-          # cursor = "frayed-veil";
-          # window = "window.parchment-dark";
-        };
-
-        animation = {
-          windows_in.effect = "magic";
-          windows_out.effect = "magic";
-          workspaces = {
-            duration_ms = 500;
-            style = "reveal";
-            curve = "easeout";
-            effect = "workspace-noctalia-wave";
-          };
         };
       };
     };
