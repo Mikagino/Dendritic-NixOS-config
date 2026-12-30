@@ -1,0 +1,110 @@
+{ inputs, ... }:
+
+let
+  package = (
+
+# Derivation -->
+{
+  lib,
+  stdenv,
+  fetchurl,
+  pkgs,
+  unzip,
+  kind ? "animation",
+  effect ? "accordion-slam",
+  ...
+}:
+
+let
+  # Hierarchy: fetchArgs.${kind}.${name}
+  fetchArgs = {
+    "animation" = [
+        "blood-in"
+        "blood-out"
+      ];
+    "backdrop" = [];
+    "border" = [];
+    "window" = [];
+    "screen" = [];
+    "cursor" = [];
+  };
+in stdenv.mkDerivation rec {
+  powner = "noctalia-dev";
+  pname = "community-umbriel-shaders"; # Fetches .toml and shaders from https://github.com/noctalia-dev/community-umbriel-shaders
+  name = "${pname}-${kind}-${effect}";
+
+  displayName = "Community Umbriel Shaders";
+
+  # Fetch binary
+  src = fetchurl {
+    url = "https://github.com/${powner}/${pname}/${kind}/${name}";
+    # sha256 = fetchArgs.${version}.${qualifier}.${stdenv.hostPlatform.system}.sha256;
+  };
+
+  nativeBuildInputs = [ unzip ];
+
+  buildInputs = [ ];
+
+  # 1. Unpack Phase:
+  unpackPhase = ''
+      unzip $src -d $name
+      cd $name
+  '';
+
+  # 2. Patch Phase:
+  # Skip patch phase
+  dontPatch = true;
+
+  # 3. Configure Phase:
+  # Skip configure phase
+  dontConfigure = true;
+
+  # 4. Build Phase:
+  # Skip build phase
+  dontBuild = true;
+
+  # 5. Check Phase:
+  # Skipped (doCheck == false)
+
+  # 6. Install Phase:
+  # - coping files in archive to $out/bin and renaming binary to ${name}
+  # - adding desktop-file to $out/share/applications
+  # - adding icon for desktop file
+  installPhase = ''
+    mkdir -p $out/share/umbriel/effects/${kind}/${name}
+    cp -r -t -v $out/share/umbriel/effects/${kind}/${name} *
+  '';
+
+  # 7. Fixup Phase: https://nixos.org/manual/nixpkgs/stable/#ssec-fixup-phase
+  # Performs Nix-specific post-processing actions on the files under $out
+  # Default:
+  # - moves man/.doc/ and info/ subdirectories of $out to share/
+  # - strips libraries and executables of debug information
+  # - On Linux: applies the patchelf command to ELF executables and libraries to remove unused directories from the RPATH in order to prevent unnecessary runtime dependencies
+  # - rewrites the interpreter paths of shell scripts to paths found in PATH. E.g., /usr/bin/perl will be rewritten to /nix/store/some-perl/bin/perl found in PATH
+
+  # 8. InstallCheck Phase:
+  # Skipped (doInstallCheck == false)
+
+  # 9. Distribution Phase:
+  # Skipped (doDist attribute isn't set)
+
+  # https://nixos.org/manual/nixpkgs/stable/#sec-standard-meta-attributes
+  meta = with lib; {
+    homepage = "https://github.com/noctalia-dev/community-umbriel-shaders";
+    description = "A collection of reusable GLSL effects for the Umbriel Wayland compositor, organised by kind.";
+    downloadPage = "https://github.com/noctalia-dev/community-umbriel-shaders";
+    license = lib.licenses.OR [ licenses.mit licenses.gpl3Plus ]; # <-- see https://nixos.org/manual/nixpkgs/stable/#sec-meta-license
+    maintainers = with maintainers; [ mikagino ];
+    platforms = [ "x86_64-linux" ]; # <-- see https://nixos.org/manual/nixpkgs/stable/#var-meta-platforms
+    mainProgram = name;
+  };
+}
+# <-- Derivation
+
+  );
+in {
+  perSystem = { pkgs, system, ... }: {
+    packages.community-umbriel-shaders_animation_blood-in = pkgs.callPackage package { kind = "animation"; effect = "blood-in"; };
+  };
+}
