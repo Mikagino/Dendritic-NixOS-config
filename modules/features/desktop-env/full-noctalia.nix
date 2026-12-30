@@ -2,15 +2,14 @@
 # https://wiki.nixos.org/wiki/Mango
 # https://github.com/mangowm/mango/wiki/
 {
+  self,
 	inputs,
-  config,
-  callPackage,
 	...
 }: {
   ########################
   ##### NixOS module #####
   ########################
-  flake.nixosModules.full-noctalia = { config, pkgs, lib, ... }: {
+  flake.nixosModules.full-noctalia = { pkgs, ... }: {
     imports = [
       inputs.noctalia.nixosModules.default
       inputs.noctalia-greeter.nixosModules.default
@@ -30,7 +29,7 @@
       };
     };
 
-    environment.systemPackages = with pkgs; [
+    environment.systemPackages = (with pkgs; [
       kitty # Terminal emulator
       inputs.noctalia.packages.${pkgs.stdenv.hostPlatform.system}.default # noctalia
       # loupe # Image viewer
@@ -41,7 +40,9 @@
       # catppuccin-cursors.macchiatoMauve # custom cursor
       # nightdiamond-cursors
       # breeze-hacked-cursor-theme
-    ];
+    ]) ++ (with self.packages.${pkgs.system}; [
+      community-umbriel-shaders_animation_blood-in
+    ]);
 
     programs.noctalia = {
       enable = true;

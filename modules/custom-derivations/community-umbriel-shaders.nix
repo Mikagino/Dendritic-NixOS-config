@@ -36,8 +36,13 @@ in stdenv.mkDerivation rec {
   displayName = "Community Umbriel Shaders";
 
   # Fetch binary
-  src = fetchurl {
-    url = "https://github.com/${powner}/${pname}/${kind}/${name}";
+  src = pkgs.fetchFromGitHub {
+    owner = "${powner}";
+    repo = "${pname}";
+    rootDir = "${kind}/${effect}";
+    hash = "sha256-hxeHWGzfTxwDs60F1AuNV8B3hbDuvofdsyA9gOAI4b0=";
+    rev = "faf0a424946d3bdb03df797b0dd7a5eea9ea95a4";
+    # url = "https://github.com/${powner}/${pname}/${kind}/${name}";
     # sha256 = fetchArgs.${version}.${qualifier}.${stdenv.hostPlatform.system}.sha256;
   };
 
@@ -46,10 +51,11 @@ in stdenv.mkDerivation rec {
   buildInputs = [ ];
 
   # 1. Unpack Phase:
-  unpackPhase = ''
-      unzip $src -d $name
-      cd $name
-  '';
+  dontUnpack = true;
+  # unpackPhase = ''
+  #     unzip $src -d $name
+  #     cd $name
+  # '';
 
   # 2. Patch Phase:
   # Skip patch phase
@@ -71,8 +77,8 @@ in stdenv.mkDerivation rec {
   # - adding desktop-file to $out/share/applications
   # - adding icon for desktop file
   installPhase = ''
-    mkdir -p $out/share/umbriel/effects/${kind}/${name}
-    cp -r -t -v $out/share/umbriel/effects/${kind}/${name} *
+    mkdir -v -p $out/share/umbriel/effects/${kind}/${effect}
+    cp -r -v -t $out/share/umbriel/effects/${kind}/${effect} *
   '';
 
   # 7. Fixup Phase: https://nixos.org/manual/nixpkgs/stable/#ssec-fixup-phase
