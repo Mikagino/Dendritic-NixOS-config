@@ -44,8 +44,6 @@
       #wwise-2026-1-5
     ]);
 
-
-
     nixpkgs.config.android_sdk.accept_license = true;
 
     networking.firewall.allowedUDPPorts = [ 7100 7000 7001 7002 ];
@@ -53,7 +51,7 @@
 
 	# ----- Setup vscode and C# for usage with godot -----
 	# https://wiki.nixos.org/wiki/Godot-Mono
-	flake.homeModules.game-dev = { pkgs, ... }: {
+	flake.homeModules.game-dev = { pkgs, lib, ... }: {
 		programs.vscode = {
       #enable = true;
       mutableExtensionsDir = false;
@@ -90,12 +88,18 @@
           ms-dotnettools.csdevkit
           ms-dotnettools.csharp
           ms-dotnettools.vscode-dotnet-runtime
+          tamasfe.even-better-toml # toml language support
         ]
         ++ pkgs.vscode-utils.extensionsFromVscodeMarketplace [
           { name = "godot-files";
             publisher = "alfish";
             version = "0.1.9";
             sha256 = "sha256:47ebb880d8cbd8583c18ba49d17aba59c0a7b936c8c7d88690a0213ae6314dff";
+          }
+          { name = "vscode-ini";
+            publisher = "leezgion";
+            version = "0.2.0";
+            sha256 = "sha256-kjXp3zCBJitYHs3/P9cM1H5NDw3wvjwwdcoIGfmBNWQ=";
           }
         ];
       };
