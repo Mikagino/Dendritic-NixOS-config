@@ -14,7 +14,6 @@
       inputs.noctalia.nixosModules.default
       inputs.noctalia-greeter.nixosModules.default
       inputs.luciole.nixosModules.default
-      inputs.qtengine.nixosModules.default
 
       # submodules
       self.nixosModules.umbriel-wm

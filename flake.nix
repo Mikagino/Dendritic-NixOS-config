@@ -75,12 +75,6 @@
       url = "github:Adam-Gassem/pomodoro-heatmap";
       flake = false;
     };
-
-    # Qt theming
-    qtengine = {
-      url = "github:kossLAN/qtengine";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
   };
 
   # nixConfig = {
