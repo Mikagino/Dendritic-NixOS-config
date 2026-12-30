@@ -23,12 +23,19 @@ let
         "blood-in" = "sha256-hxeHWGzfTxwDs60F1AuNV8B3hbDuvofdsyA9gOAI4b0=";
         "blood-out" = "sha256-cpfno8sSO4++Y33hJuW8LyrlJsaR87I0d4XZIhUmPi4=";
         "workspace-noctalia-wave" = "sha256-/mCeUGfmIaGZvIdzi4qgf5664joSClU0KMsV8g2/Hi0=";
+        "fractal-iris" = "sha256-UxHXxDYli7PpOIes7HqqVpSnP+fF1RTkyUy8kqCgiAo=";
+        "glitch" = "sha256-LZWxNuwBsuH/9vjuUSIW/0Qhq9byYhldzfJMZCiB58w=";
+        "magic" = "sha256-OdYve59s+upW5kOekCKNOjdtENtINUaFWvDhjWZJmps=";
+        "ink-drain" = "sha256-GI3Wbxo+GiOns8AsKRpJ8pHSLsXMuXYFOzeiYY5NCnU=";
+        "signal-break" = "sha256-U8DwBwRIot679P6eDiV4QNk9OVIsGqzDb0K8cVtMijk=";
     };
     "backdrop" = [];
     "border" = [];
     "window" = [];
     "screen" = [];
-    "cursor" = [];
+    "cursor" = {
+      "train-tracks" = "sha256-6SlvhngLyuiKXGfy/RpCgmzl5F7vFQpgRfNyHr/MmoU=";
+    };
   };
 in stdenv.mkDerivation rec {
   powner = "noctalia-dev";
@@ -112,8 +119,17 @@ in stdenv.mkDerivation rec {
   );
 in {
   perSystem = { pkgs, system, ... }: {
+    # animation
     packages.community-umbriel-shaders_animation_blood-in = pkgs.callPackage package { kind = "animation"; effect = "blood-in"; };
     packages.community-umbriel-shaders_animation_blood-out = pkgs.callPackage package { kind = "animation"; effect = "blood-out"; };
     packages.community-umbriel-shaders_animation_workspace-noctalia-wave = pkgs.callPackage package { kind = "animation"; effect = "workspace-noctalia-wave"; };
+    packages.community-umbriel-shaders_animation_fractal-iris = pkgs.callPackage package { kind = "animation"; effect = "fractal-iris"; };
+    packages.community-umbriel-shaders_animation_glitch = pkgs.callPackage package { kind = "animation"; effect = "glitch"; };
+    packages.community-umbriel-shaders_animation_magic = pkgs.callPackage package { kind = "animation"; effect = "magic"; };
+    packages.community-umbriel-shaders_animation_ink-drain = pkgs.callPackage package { kind = "animation"; effect = "ink-drain"; };
+    packages.community-umbriel-shaders_animation_signal-break = pkgs.callPackage package { kind = "animation"; effect = "signal-break"; };
+
+    # cursor
+    packages.community-umbriel-shaders_cursor_train-tracks = pkgs.callPackage package { kind = "cursor"; effect = "train-tracks"; };
   };
 }

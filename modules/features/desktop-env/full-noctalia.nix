@@ -94,6 +94,12 @@
       community-umbriel-shaders_animation_blood-in
       community-umbriel-shaders_animation_blood-out
       community-umbriel-shaders_animation_workspace-noctalia-wave
+      community-umbriel-shaders_animation_fractal-iris
+      community-umbriel-shaders_animation_glitch
+      community-umbriel-shaders_animation_magic
+      community-umbriel-shaders_animation_ink-drain
+      community-umbriel-shaders_animation_signal-break
+      community-umbriel-shaders_cursor_train-tracks
     ]);
 
     # home.pointerCursor = makeCursor { package = pkgs.bibata-cursors; name = "Bibata-Modern-Classic"; };
@@ -330,13 +336,22 @@
             "${effectsDirectory}/animation/blood-in/effect.toml"
             "${effectsDirectory}/animation/blood-out/effect.toml"
             "$HOME/.nix-profile/share/umbriel/effects/animation/workspace-noctalia-wave/effect.toml"
+            "$HOME/.nix-profile/share/umbriel/effects/animation/fractal-iris/effect.toml"
+            "$HOME/.nix-profile/share/umbriel/effects/animation/glitch/effect.toml"
+            "$HOME/.nix-profile/share/umbriel/effects/animation/magic/effect.toml"
+            "$HOME/.nix-profile/share/umbriel/effects/animation/ink-drain/effect.toml"
+            "$HOME/.nix-profile/share/umbriel/effects/animation/signal-break/effect.toml"
+            "$HOME/.nix-profile/share/umbriel/effects/cursor/train-tracks/effect.toml"
           ];
         };
 
+        effects = {
+          cursor = "cursor.train-tracks";
+        };
+
         animation = {
-          duration_ms = 500;
-          windows_in.effect = "blood-drip-in";
-          windows_out.effect = "blood-drain-out";
+          windows_in.effect = "magic";
+          windows_out.effect = "magic";
           workspaces = {
             duration_ms = 500;
             style = "reveal";
