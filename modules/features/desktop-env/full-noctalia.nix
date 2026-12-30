@@ -77,7 +77,7 @@
     #   size = 24;
     #   gtk.enable = true;
     # };
-    effectsDirectory = "/run/current-system/sw/share/umbriel/effects";
+    effectsDirectory = "$HOME/.nix-profile/share/umbriel/effects";
   in
   {
     imports = [
@@ -99,7 +99,13 @@
       community-umbriel-shaders_animation_magic
       community-umbriel-shaders_animation_ink-drain
       community-umbriel-shaders_animation_signal-break
+
       community-umbriel-shaders_cursor_train-tracks
+      community-umbriel-shaders_cursor_fairy-tail
+      community-umbriel-shaders_cursor_crimson-thread
+      community-umbriel-shaders_cursor_frayed-veil
+
+      community-umbriel-shaders_window_parchment-dark
     ]);
 
     # home.pointerCursor = makeCursor { package = pkgs.bibata-cursors; name = "Bibata-Modern-Classic"; };
@@ -335,18 +341,26 @@
           files = [
             "${effectsDirectory}/animation/blood-in/effect.toml"
             "${effectsDirectory}/animation/blood-out/effect.toml"
-            "$HOME/.nix-profile/share/umbriel/effects/animation/workspace-noctalia-wave/effect.toml"
-            "$HOME/.nix-profile/share/umbriel/effects/animation/fractal-iris/effect.toml"
-            "$HOME/.nix-profile/share/umbriel/effects/animation/glitch/effect.toml"
-            "$HOME/.nix-profile/share/umbriel/effects/animation/magic/effect.toml"
-            "$HOME/.nix-profile/share/umbriel/effects/animation/ink-drain/effect.toml"
-            "$HOME/.nix-profile/share/umbriel/effects/animation/signal-break/effect.toml"
-            "$HOME/.nix-profile/share/umbriel/effects/cursor/train-tracks/effect.toml"
+            "${effectsDirectory}/animation/workspace-noctalia-wave/effect.toml"
+            "${effectsDirectory}/animation/fractal-iris/effect.toml"
+            "${effectsDirectory}/animation/glitch/effect.toml"
+            "${effectsDirectory}/animation/magic/effect.toml"
+            "${effectsDirectory}/animation/ink-drain/effect.toml"
+            "${effectsDirectory}/animation/signal-break/effect.toml"
+
+            "${effectsDirectory}/window/parchment-dark/effect.toml"
+
+            "${effectsDirectory}/cursor/train-tracks/effect.toml"
+            "${effectsDirectory}/cursor/fairy-tail/effect.toml"
+            "${effectsDirectory}/cursor/crimson-thread/effect.toml"
+            "${effectsDirectory}/cursor/crimson-thread/effect.toml"
+            "${effectsDirectory}/cursor/frayed-veil/effect.toml"
           ];
         };
 
         effects = {
-          cursor = "cursor.train-tracks";
+          # cursor = "frayed-veil";
+          # window = "window.parchment-dark";
         };
 
         animation = {

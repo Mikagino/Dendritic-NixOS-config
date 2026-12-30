@@ -31,10 +31,15 @@ let
     };
     "backdrop" = [];
     "border" = [];
-    "window" = [];
+    "window" = {
+      "parchment-dark" = "sha256-448VFTmzS71tsenKe64haRGRurbWZfDQbW/IBaoMK04=";
+    };
     "screen" = [];
     "cursor" = {
       "train-tracks" = "sha256-6SlvhngLyuiKXGfy/RpCgmzl5F7vFQpgRfNyHr/MmoU=";
+      "fairy-tail" = "sha256-xASWxgFDiSVNI/4JrVFn38ieM5+xYbXN/1M57JoQclo=";
+      "crimson-thread" = "sha256-m3kcYZMdkELPWo43d/nTT8znQimKk1goH+RQ50seZmE=";
+      "frayed-veil" = "sha256-HZ3C+bYBPx0rCgnifMtcViuQSl9zIulyMOzucdOh0U8=";
     };
   };
 in stdenv.mkDerivation rec {
@@ -129,7 +134,13 @@ in {
     packages.community-umbriel-shaders_animation_ink-drain = pkgs.callPackage package { kind = "animation"; effect = "ink-drain"; };
     packages.community-umbriel-shaders_animation_signal-break = pkgs.callPackage package { kind = "animation"; effect = "signal-break"; };
 
+    # window
+    packages.community-umbriel-shaders_window_parchment-dark = pkgs.callPackage package { kind = "window"; effect = "parchment-dark"; };
+
     # cursor
     packages.community-umbriel-shaders_cursor_train-tracks = pkgs.callPackage package { kind = "cursor"; effect = "train-tracks"; };
+    packages.community-umbriel-shaders_cursor_fairy-tail = pkgs.callPackage package { kind = "cursor"; effect = "fairy-tail"; };
+    packages.community-umbriel-shaders_cursor_crimson-thread = pkgs.callPackage package { kind = "cursor"; effect = "crimson-thread"; };
+    packages.community-umbriel-shaders_cursor_frayed-veil = pkgs.callPackage package { kind = "cursor"; effect = "frayed-veil"; };
   };
 }
