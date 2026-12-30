@@ -42,6 +42,7 @@
       # breeze-hacked-cursor-theme
     ]) ++ (with self.packages.${pkgs.system}; [
       community-umbriel-shaders_animation_blood-in
+      community-umbriel-shaders_animation_blood-out
     ]);
 
     programs.noctalia = {

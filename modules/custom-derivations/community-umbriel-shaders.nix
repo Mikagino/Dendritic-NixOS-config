@@ -18,10 +18,10 @@ let
 let
   # Hierarchy: fetchArgs.${kind}.${name}
   fetchArgs = {
-    "animation" = [
-        "blood-in"
-        "blood-out"
-      ];
+    "animation" = {
+        "blood-in" = "sha256-hxeHWGzfTxwDs60F1AuNV8B3hbDuvofdsyA9gOAI4b0=";
+        "blood-out" = "sha256-cpfno8sSO4++Y33hJuW8LyrlJsaR87I0d4XZIhUmPi4=";
+    };
     "backdrop" = [];
     "border" = [];
     "window" = [];
@@ -40,7 +40,7 @@ in stdenv.mkDerivation rec {
     owner = "${powner}";
     repo = "${pname}";
     rootDir = "${kind}/${effect}";
-    hash = "sha256-hxeHWGzfTxwDs60F1AuNV8B3hbDuvofdsyA9gOAI4b0=";
+    hash = fetchArgs.${kind}.${effect};
     rev = "faf0a424946d3bdb03df797b0dd7a5eea9ea95a4";
     # url = "https://github.com/${powner}/${pname}/${kind}/${name}";
     # sha256 = fetchArgs.${version}.${qualifier}.${stdenv.hostPlatform.system}.sha256;
@@ -78,8 +78,9 @@ in stdenv.mkDerivation rec {
   # - adding icon for desktop file
   installPhase = ''
     mkdir -v -p $out/share/umbriel/effects/${kind}/${effect}
-    cp -r -v -t $out/share/umbriel/effects/${kind}/${effect} *
+    cp -r -v -t $out/share/umbriel/effects/${kind}/${effect} $src/*
   '';
+    # cock :)
 
   # 7. Fixup Phase: https://nixos.org/manual/nixpkgs/stable/#ssec-fixup-phase
   # Performs Nix-specific post-processing actions on the files under $out
@@ -112,5 +113,6 @@ in stdenv.mkDerivation rec {
 in {
   perSystem = { pkgs, system, ... }: {
     packages.community-umbriel-shaders_animation_blood-in = pkgs.callPackage package { kind = "animation"; effect = "blood-in"; };
+    packages.community-umbriel-shaders_animation_blood-out = pkgs.callPackage package { kind = "animation"; effect = "blood-out"; };
   };
 }
