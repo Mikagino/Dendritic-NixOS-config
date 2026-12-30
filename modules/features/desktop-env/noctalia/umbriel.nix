@@ -5,14 +5,14 @@
 	inputs,
 	...
 }: {
-	flake.nixosModules.umbriel-wm = { pkgs, ... }: {
+	flake.nixosModules.umbriel = { pkgs, ... }: {
     imports = [
       inputs.umbriel.nixosModules.default
     ];
     programs.umbriel.enable = true;
   };
 
-	flake.homeModules.umbriel-wm = {pkgs, ... }: {
+	flake.homeModules.umbriel = {pkgs, ... }: {
     imports = [
       inputs.umbriel.homeModules.default
 
@@ -24,7 +24,7 @@
       enable = true;
       settings = {
         general.autostart = [ "noctalia" ];
-        
+
         input = {
           focus.follows_mouse = "sloppy";
           keyboard.layout = "de";

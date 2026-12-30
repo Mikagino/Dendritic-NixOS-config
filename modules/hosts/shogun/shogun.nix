@@ -14,7 +14,7 @@
 			### Desktop manager ###
       # kde
       # mango
-      full-noctalia
+      noctalia
 
       ### Modules ###
       app-image

@@ -22,7 +22,7 @@
 		modules = with self.homeModules; [
 			### Desktop manager ###
 			# mango
-      full-noctalia
+      noctalia
 			
       ### Modules ###
 			anki

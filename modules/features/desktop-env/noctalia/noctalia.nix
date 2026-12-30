@@ -9,14 +9,14 @@
   ########################
   ##### NixOS module #####
   ########################
-  flake.nixosModules.full-noctalia = { pkgs, ... }: {
+  flake.nixosModules.noctalia = { pkgs, ... }: {
     imports = [
       inputs.noctalia.nixosModules.default
       inputs.noctalia-greeter.nixosModules.default
       inputs.luciole.nixosModules.default
 
       # submodules
-      self.nixosModules.umbriel-wm
+      self.nixosModules.umbriel
       self.nixosModules.qt-theming
     ];
 
@@ -54,7 +54,7 @@
   #######################
   ##### Home module #####
   #######################
-  flake.homeModules.full-noctalia = { pkgs, ... }:
+  flake.homeModules.noctalia = { pkgs, ... }:
   let
     # makeCursor = { package, name, ... }: {
     #   enable = true;
@@ -69,7 +69,7 @@
       # submodules
       self.homeModules.noctalia-plugins
       self.homeModules.noctalia-bar
-      self.homeModules.umbriel-wm
+      self.homeModules.umbriel
       self.homeModules.qt-theming
     ];
 
