@@ -83,6 +83,7 @@
   in
   {
     imports = [
+      self.homeModules.noctalia-plugins
       inputs.umbriel.homeModules.default
     ];
 
@@ -129,21 +130,6 @@
     programs.noctalia = {
       enable = true;
       settings = {
-        plugins = {
-          # source = [
-          #   {
-          #     name = "pomodoro-heatmap";
-          #     kind = "git";
-          #     location = "https://github.com/Adam-Gassem/pomodoro-heatmap";
-          #     enabled = true;
-          #   }
-          # ];
-          auto_update = "all";
-          enabled = [
-            "adam-gassem/pomodoro-heatmap"
-          ];
-        };
-
         theme = {
           mode = "dark";
           sync_color_scheme = true;
