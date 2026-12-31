@@ -42,6 +42,20 @@
           position = [ 1920 300 ];
           scale = 1;
         };
+
+        window_rule = [
+          {
+            match.app_id = "^Pomodoro War$";
+            default_floating = true;
+            windowed_fullscreen = true;
+            default_pinned = true;
+            default_position = {
+              x = 0;
+              y = 0;
+              anchor = "top_left";
+            };
+          }
+        ];
       };
     };
 	};
