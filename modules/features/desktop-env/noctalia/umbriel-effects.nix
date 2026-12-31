@@ -13,7 +13,21 @@
     #   size = 24;
     #   gtk.enable = true;
     # };
+
+    mkEffect = { kind, name, ...}: {
+      home.packages = [
+        # (builtins.getAttr "community-umbriel-shaders".${kind}.${name} pkgs)
+        pkgs.community-umbriel-shaders.${kind}.${name}
+      ];
+
+      programs.umbriel.settings.include.files = [
+              "${effectsDirectory}/${kind}/${name}/effect.toml"
+            ];
+    };
   in {
+
+    nixpkgs.overlays = [ self.overlays.community-umbriel-shaders ];
+
     home.packages = (with pkgs; [
       # comixcursors.Opaque_Red
       # phinger-cursors
@@ -23,23 +37,50 @@
       pkgs.bibata-cursors
 
       pipewire # for pomodoro-heatmap
+
+      # new structure
+      # community-umbriel-shaders.animation.kzzzt-close
+      # community-umbriel-shaders.animation.blood-in
+      # community-umbriel-shaders.animation.blood-out
+      # community-umbriel-shaders.animation.workspace-noctalia-wave
+      # community-umbriel-shaders.animation.fractal-iris
+      # community-umbriel-shaders.animation.glitch
+      # community-umbriel-shaders.animation.magic
+      # community-umbriel-shaders.animation.ink-drain
+      # community-umbriel-shaders.animation.signal-break
+
     ]) ++ (with self.packages.${pkgs.system}; [
-      community-umbriel-shaders_animation_blood-in
-      community-umbriel-shaders_animation_blood-out
-      community-umbriel-shaders_animation_workspace-noctalia-wave
-      community-umbriel-shaders_animation_fractal-iris
-      community-umbriel-shaders_animation_glitch
-      community-umbriel-shaders_animation_magic
-      community-umbriel-shaders_animation_ink-drain
-      community-umbriel-shaders_animation_signal-break
+      # community-umbriel-shaders_animation_blood-in
+      # community-umbriel-shaders_animation_blood-out
+      # community-umbriel-shaders_animation_workspace-noctalia-wave
+      # community-umbriel-shaders_animation_fractal-iris
+      # community-umbriel-shaders_animation_glitch
+      # community-umbriel-shaders_animation_magic
+      # community-umbriel-shaders_animation_ink-drain
+      # community-umbriel-shaders_animation_signal-break
 
-      community-umbriel-shaders_cursor_train-tracks
-      community-umbriel-shaders_cursor_fairy-tail
-      community-umbriel-shaders_cursor_crimson-thread
-      community-umbriel-shaders_cursor_frayed-veil
+      # community-umbriel-shaders_cursor_train-tracks
+      # community-umbriel-shaders_cursor_fairy-tail
+      # community-umbriel-shaders_cursor_crimson-thread
+      # community-umbriel-shaders_cursor_frayed-veil
 
-      community-umbriel-shaders_window_parchment-dark
+      # community-umbriel-shaders_window_parchment-dark
     ]);
+
+    imports = [
+      (mkEffect { kind = "animation"; name = "kzzzt-close"; })
+      # (mkEffect { kind = "animation"; name = "blood-out"; })
+      # (mkEffect { kind = "animation"; name = "blood-in"; })
+      # (mkEffect { kind = "animation"; name = "blood-in"; })
+    ];
+
+            # "${effectsDirectory}/animation/blood-out/effect.toml"
+            # "${effectsDirectory}/animation/workspace-noctalia-wave/effect.toml"
+            # "${effectsDirectory}/animation/fractal-iris/effect.toml"
+            # "${effectsDirectory}/animation/glitch/effect.toml"
+            # "${effectsDirectory}/animation/magic/effect.toml"
+            # "${effectsDirectory}/animation/ink-drain/effect.toml"
+            # "${effectsDirectory}/animation/signal-break/effect.toml"
 
     # home.pointerCursor = makeCursor { package = pkgs.bibata-cursors; name = "Bibata-Modern-Classic"; };
     # home.pointerCursor = makeCursor { package = pkgs.comixcursors.Opaque_Red; name = "ComixCursors-Opaque-Red"; };
@@ -67,22 +108,15 @@
 
         include = {
           files = [
-            "${effectsDirectory}/animation/blood-in/effect.toml"
-            "${effectsDirectory}/animation/blood-out/effect.toml"
-            "${effectsDirectory}/animation/workspace-noctalia-wave/effect.toml"
-            "${effectsDirectory}/animation/fractal-iris/effect.toml"
-            "${effectsDirectory}/animation/glitch/effect.toml"
-            "${effectsDirectory}/animation/magic/effect.toml"
-            "${effectsDirectory}/animation/ink-drain/effect.toml"
-            "${effectsDirectory}/animation/signal-break/effect.toml"
+            # "${effectsDirectory}/animation/blood-in/effect.toml"
 
-            "${effectsDirectory}/window/parchment-dark/effect.toml"
+            # "${effectsDirectory}/window/parchment-dark/effect.toml"
 
-            "${effectsDirectory}/cursor/train-tracks/effect.toml"
-            "${effectsDirectory}/cursor/fairy-tail/effect.toml"
-            "${effectsDirectory}/cursor/crimson-thread/effect.toml"
-            "${effectsDirectory}/cursor/crimson-thread/effect.toml"
-            "${effectsDirectory}/cursor/frayed-veil/effect.toml"
+            # "${effectsDirectory}/cursor/train-tracks/effect.toml"
+            # "${effectsDirectory}/cursor/fairy-tail/effect.toml"
+            # "${effectsDirectory}/cursor/crimson-thread/effect.toml"
+            # "${effectsDirectory}/cursor/crimson-thread/effect.toml"
+            # "${effectsDirectory}/cursor/frayed-veil/effect.toml"
           ];
         };
 
@@ -93,7 +127,7 @@
 
         animation = {
           windows_in.effect = "magic";
-          windows_out.effect = "magic";
+          windows_out.effect = "kzzzt-close";
           workspaces = {
             duration_ms = 500;
             style = "reveal";
