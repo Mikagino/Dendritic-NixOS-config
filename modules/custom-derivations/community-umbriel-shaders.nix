@@ -35,9 +35,7 @@ let
 {
   lib,
   stdenvNoCC,
-  fetchurl,
   pkgs,
-  unzip,
   kind ? "animation",
   effect ? "accordion-slam",
   ...
@@ -91,7 +89,7 @@ stdenvNoCC.mkDerivation rec {
     builtins.mapAttrs # Apply function (first parameter) to set (second parameter), returns all the kinds with empty effects
       (kind: effects:
         builtins.mapAttrs # Apply function (first parameter) to set (second parameter), returns all the effect overlays within one kind
-          ( effect: _: final.callPackage package { inherit kind effect; })
+          ( effect: _: pkgs.callPackage package { inherit kind effect; })
           effects)
       fetchArgs; # contains kind.effect.hash
 
