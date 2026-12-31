@@ -106,20 +106,6 @@
           size = 24;
         };
 
-        include = {
-          files = [
-            # "${effectsDirectory}/animation/blood-in/effect.toml"
-
-            # "${effectsDirectory}/window/parchment-dark/effect.toml"
-
-            # "${effectsDirectory}/cursor/train-tracks/effect.toml"
-            # "${effectsDirectory}/cursor/fairy-tail/effect.toml"
-            # "${effectsDirectory}/cursor/crimson-thread/effect.toml"
-            # "${effectsDirectory}/cursor/crimson-thread/effect.toml"
-            # "${effectsDirectory}/cursor/frayed-veil/effect.toml"
-          ];
-        };
-
         effects = {
           # cursor = "frayed-veil";
           # window = "window.parchment-dark";
